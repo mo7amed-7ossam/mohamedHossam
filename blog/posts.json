@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "claude-apex",
+    "activity": "7528364900977577984",
+    "date": "2026-11-17",
+    "title_en": "Bringing Claude into my Oracle APEX work",
+    "summary_en": "What didn't work (exporting the whole app, MCP limits) and what did: Claude working in the browser on a Dev workspace, following my own templates, naming and regions.",
+    "tags": ["AI", "Oracle APEX", "Workflow"],
+    "icon": "fa-wand-magic-sparkles",
+    "impressions": "6.9K",
+    "media": { "type": "image", "src": "media/claude-apex.png", "alt": "Oracle APEX x Claude: the APEXlang workflow next to Claude and me working in the same browser" },
+    "body": "دخّلت Claude في شغلي على Oracle APEX… والموضوع طلع أصعب بكتير مما كنت متخيل.\n\nأول طريق جربته هو APEXlang (من APEX 26.1): Export للتطبيق كملفات، Claude يعدّل، apex validate من SQLcl، وبعدين Import… والـ Import بالصيغة دي للتطبيق كله، مش لصفحة واحدة.\nولو الـ Workspace بتاعك أقدم من 26.1، فالطريق ده مش موجود أصلًا.\nوالـ MCP Server بتاع SQLcl محتاج اتصال بالـ DB، وإتاحته على Cloud بتعتمد على الخدمة والصلاحيات.\n\nولما تخلص كل ده ويبدأ Claude يكتب كود… الكود بيشتغل، بس مش بتاعك.\nلا الـ Naming بتاعك، ولا الـ CSS Classes اللي متعود عليها، ولا طريقتك في تقسيم الـ Regions والـ Dynamic Actions.\nوالـ UI مش بتطلع بالقوة ولا بالتطابق اللي إنت عايزه، وتلاقي نفسك قاعد تعدّل وراه Manual لحد ما الصفحة تبقى شبه باقي التطبيق.\n\nفكرت كتير في الموضوع، ولقيت إن المشكلة مش في Claude نفسه، المشكلة إني كنت بحاول أجيب الـ APEX لـ Claude… بدل ما أودّي Claude للـ APEX.\n\nودى كانت النتيجة...\nاستخدمت المتصفح الداخلي في Claude Code على Desktop، وإديته Access على الـ Workspace بتاعي (Dev مش Production).\nبنيت أنا أول 5% من الشغل بإيدي: صفحة واحدة، والـ Template، وكام Region بالشكل اللي أنا عايزه، وقلتله: ده الريفرنس، كمّل بنفس الطريقة.\n\nوالفرق كان كبير جدًا:\n- بيقرا شغلي من الـ Page Designer نفسه بدل ما يخمّن.\n- بيمشي على نفس الـ Classes والـ Naming والـ Structure.\n- بيفتح الصفحة في الـ Runtime ويجرّب اللي عمله بنفسه قبل ما يقولي «خلصت».\n- بيعدّل صفحة صفحة، من غير Export وImport للتطبيق كله.\n- والأهم إننا شغالين في نفس المتصفح: أنا شايف هو بيعمل إيه لحظة بلحظة، ولما أعدّل حاجة بإيدي هو بيشوفها في الصفحة ويكمّل عليها، وأقدر أدخل في أي لحظة.\n\nبس طبعًا فيه شوية قواعد لازم تمشي عليها: إديله Dev بس، والنقل لـ Live يفضل قرارك إنت. خلّيه ياخد Backup قبل أي تعديل. وراجع كل حاجة، لأنه في الآخر زميل شاطر… مش بديل عنك.\n\nوخلال البوستات الجاية إن شاء الله هشارك إزاي تستفيد أكتر من Claude لو إنت APEX Developer.",
+    "hashtags": ["OracleAPEX", "APEXlang", "PLSQL", "SQLcl", "ClaudeAI", "AIAgents", "LowCode", "UIUX"]
+  },
+  {
+    "slug": "apex-page-template",
+    "activity": "7487537538983956480",
+    "date": "2026-07-27",
+    "title_en": "A Page Template that makes APEX layouts easy to change",
+    "summary_en": "Navigation, sidebar header and footer, notifications and a search box — all editable from the APEX builder, without plugins or rewriting code for every change.",
+    "tags": ["Oracle APEX", "UI/UX", "Templates"],
+    "icon": "fa-table-columns",
+    "impressions": "2.4K",
+    "media": { "type": "video", "src": "media/apex-page-template.mp4", "poster": "media/apex-page-template.jpg", "alt": "Demo of the Oracle APEX page template" },
+    "body": "دايمًا كانت عندي مشكلة مع Page Templates في Oracle APEX.\nأي تعديل على الـ Navigation Bar أو الـ Sidebar أو الـ Footer كان بياخد مجهود كبير، غير مشاكل الـ Responsive Design اللي كانت بتظهر مع أي تغيير.\nفكرت أعدل على الـ Standard Template، لكن برضه حسيت إن لسه فيه مساحة لتطوير أكبر... تطوير يخلي التعامل مع الـ Navigation والـ Sidebar بنفس سهولة التعامل مع أي Region تاني داخل الصفحة.\nلكن الهدف ماكانش مجرد إضافة مميزات جديدة، كان هدفي الأساسي هو تحقيق التكامل بين جمال التصميم وسهولة التعديل من ال APEX Developer، بحيث يقدر الDeveloper يركز على بناء التطبيق وتطويره بدون ما يقضي وقت طويل في تعديل الـ Templates أو كتابة أكواد معقدة لكل تغيير.\n\nودى كانت النتيجة...\n- Page Template بيديك تحكم كامل في كل كبيرة وصغيرة في التصميم.\n- تقدر تعمل Quick Edit بسهولة.\n- تضيف Notifications بدون أي Plugin.\n- تضيف Search Box بتصميم احترافي.\n- تضيف Header وFooter للـ Sidebar.\n- وتنفذ تعديلات كتير كانت بتحتاج مجهود كبير، وكل ده من ال APEX Developer.\n\nالنتيجة هي تجربة تطوير أكثر مرونة، تجمع بين سهولة التعديل، وقوة التخصيص، والحفاظ على واجهة احترافية ومتجاوبة، وده هو الـ Page Template اللي استخدمته في تصميم الواجهة دي.",
+    "hashtags": ["OracleAPEX", "PLSQL", "LowCode", "Dashboard", "UIUX", "APEX_UI"]
+  },
+  {
+    "slug": "apex-qr-login",
+    "activity": "7486484337484345344",
+    "date": "2026-07-24",
+    "title_en": "A QR Code login page for Oracle APEX",
+    "summary_en": "A login and attendance screen with a fast camera QR scanner, clean regions for the developer to wire up logic, and calm transitions.",
+    "tags": ["Oracle APEX", "Login", "QR"],
+    "icon": "fa-qrcode",
+    "impressions": "1.9K",
+    "media": { "type": "video", "src": "media/apex-qr-login.mp4", "poster": "media/apex-qr-login.jpg", "alt": "Demo of the QR code login page in Oracle APEX" },
+    "body": "على مدار سنتين من الشغل والتطوير على واجهات Oracle APEX، كان هدفي دايمًا إني أقرب المسافة بين دور الـ UI/UX Developer والـ APEX Developer، من خلال بناء واجهات مش بس شكلها احترافي، لكن كمان معمولة وفق أفضل الممارسات البرمجية، علشان تكون سهلة في التطوير، والصيانة، والتعديل مع الوقت.\nالنهارده بحب أشارك معاكم نموذج لصفحة Login احترافية بتعتمد على QR Code Scanner، علشان توفر تجربة سريعة وسلسة سواء لتسجيل الدخول أو تسجيل الحضور.\n\nالواجهة اتبنت على 3 مبادئ أساسية:\n- Seamless QR Scanner: قارئ QR سريع وسلس، بيشتغل بكفاءة مع أي كاميرا سواء على اللابتوب أو الموبايل.\n- Developer-Friendly Architecture: تنظيم واضح للـ APEX Regions، بيسهّل على مطور APEX ربط الـ Business Logic وإجراء أي تعديلات مستقبلية من غير ما يأثر على تصميم الواجهة.\n- Modern UI/UX: تصميم عصري وبسيط، مدعوم بحركات انتقالية هادئة، علشان يقدم تجربة استخدام مريحة واحترافية.\n\nالنموذج ده مجرد بداية، وبشتغل حاليًا على تطوير الفكرة بحيث تناسب سيناريوهات أكتر ومشاريع Enterprise، وخلال الفترة الجاية هشارك بشكل مستمر تصاميم، وقوالب، وأفكار عملية خاصة بـ Oracle APEX.\nيشرفني أسمع آراءكم وملاحظاتكم، وأي اقتراح أو تعليق هيكون محل تقدير.",
+    "hashtags": ["OracleAPEX", "APEXDeveloper", "UIUX", "QRCode", "Authentication", "LowCode"]
+  }
+]

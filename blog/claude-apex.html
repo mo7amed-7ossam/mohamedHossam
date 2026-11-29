@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bringing Claude into my Oracle APEX work | Mohamed Hossam</title>
+    <meta name="description" content="What didn&#x27;t work (exporting the whole app, MCP limits) and what did: Claude working in the browser on a Dev workspace, following my own templates, naming and regions.">
+    <meta property="og:title" content="Bringing Claude into my Oracle APEX work">
+    <meta property="og:description" content="What didn&#x27;t work (exporting the whole app, MCP limits) and what did: Claude working in the browser on a Dev workspace, following my own templates, naming and regions.">
+    <link rel="icon" href="../imgs/icon1.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="blog.css?v=20261129-blog-01">
+</head>
+
+<body>
+    <div class="loading"></div>
+    <div class="wrap">
+        <header class="top" dir="ltr">
+            <a class="back" href="../commingsoon.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <a class="brand" href="https://mohamed-hossam.vercel.app/">MOHAMED <span>HOSSAM</span></a>
+        </header>
+
+        <article class="article">
+            <div class="article-head" dir="ltr">
+                <div class="tags"><span>AI</span><span>Oracle APEX</span><span>Workflow</span></div>
+                <h1>Bringing Claude into my Oracle APEX work</h1>
+                <p class="meta">Nov 17, 2026 · first published on LinkedIn · 6.9K impressions</p>
+            </div>
+            <img class="media" src="media/claude-apex.png" alt="Oracle APEX x Claude: the APEXlang workflow next to Claude and me working in the same browser">
+            <div class="article-body">
+<p>دخّلت Claude في شغلي على Oracle APEX… والموضوع طلع أصعب بكتير مما كنت متخيل.</p>
+<p>أول طريق جربته هو APEXlang (من APEX 26.1): Export للتطبيق كملفات، Claude يعدّل، apex validate من SQLcl، وبعدين Import… والـ Import بالصيغة دي للتطبيق كله، مش لصفحة واحدة.<br>ولو الـ Workspace بتاعك أقدم من 26.1، فالطريق ده مش موجود أصلًا.<br>والـ MCP Server بتاع SQLcl محتاج اتصال بالـ DB، وإتاحته على Cloud بتعتمد على الخدمة والصلاحيات.</p>
+<p>ولما تخلص كل ده ويبدأ Claude يكتب كود… الكود بيشتغل، بس مش بتاعك.<br>لا الـ Naming بتاعك، ولا الـ CSS Classes اللي متعود عليها، ولا طريقتك في تقسيم الـ Regions والـ Dynamic Actions.<br>والـ UI مش بتطلع بالقوة ولا بالتطابق اللي إنت عايزه، وتلاقي نفسك قاعد تعدّل وراه Manual لحد ما الصفحة تبقى شبه باقي التطبيق.</p>
+<p>فكرت كتير في الموضوع، ولقيت إن المشكلة مش في Claude نفسه، المشكلة إني كنت بحاول أجيب الـ APEX لـ Claude… بدل ما أودّي Claude للـ APEX.</p>
+<p>ودى كانت النتيجة...<br>استخدمت المتصفح الداخلي في Claude Code على Desktop، وإديته Access على الـ Workspace بتاعي (Dev مش Production).<br>بنيت أنا أول 5% من الشغل بإيدي: صفحة واحدة، والـ Template، وكام Region بالشكل اللي أنا عايزه، وقلتله: ده الريفرنس، كمّل بنفس الطريقة.</p>
+<p>والفرق كان كبير جدًا:</p>
+<ul><li>بيقرا شغلي من الـ Page Designer نفسه بدل ما يخمّن.</li><li>بيمشي على نفس الـ Classes والـ Naming والـ Structure.</li><li>بيفتح الصفحة في الـ Runtime ويجرّب اللي عمله بنفسه قبل ما يقولي «خلصت».</li><li>بيعدّل صفحة صفحة، من غير Export وImport للتطبيق كله.</li><li>والأهم إننا شغالين في نفس المتصفح: أنا شايف هو بيعمل إيه لحظة بلحظة، ولما أعدّل حاجة بإيدي هو بيشوفها في الصفحة ويكمّل عليها، وأقدر أدخل في أي لحظة.</li></ul>
+<p>بس طبعًا فيه شوية قواعد لازم تمشي عليها: إديله Dev بس، والنقل لـ Live يفضل قرارك إنت. خلّيه ياخد Backup قبل أي تعديل. وراجع كل حاجة، لأنه في الآخر زميل شاطر… مش بديل عنك.</p>
+<p>وخلال البوستات الجاية إن شاء الله هشارك إزاي تستفيد أكتر من Claude لو إنت APEX Developer.</p>
+            </div>
+            <div class="hashtags" dir="ltr"><span>#OracleAPEX</span> <span>#APEXlang</span> <span>#PLSQL</span> <span>#SQLcl</span> <span>#ClaudeAI</span> <span>#AIAgents</span> <span>#LowCode</span> <span>#UIUX</span></div>
+            <div class="article-foot" dir="ltr">
+                <a class="btn btn-primary" href="https://www.linkedin.com/feed/update/urn:li:activity:7528364900977577984/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> Comment on LinkedIn</a>
+                <a class="btn btn-ghost" href="../commingsoon.html">More posts</a>
+            </div>
+        </article>
+
+        <footer dir="ltr">
+            <span>© Mohamed Hossam · Muscat, Oman</span>
+            <a href="https://mohamed-hossam.vercel.app/#contact">Get in touch</a>
+        </footer>
+    </div>
+
+    <script src="../js/jquery-3.7.1.js"></script>
+    <script src="../js/main.js?v=20261129-nav-01"></script>
+</body>
+
+</html>

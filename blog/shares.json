@@ -1,0 +1,83 @@
+[
+  {
+    "author": "Ines Felhi",
+    "role": "Animal nutritionist",
+    "link": "https://lnkd.in/p/dkWNxv6s",
+    "year": "2026",
+    "tag": "Mindset",
+    "title_en": "Don't be part of a game you don't understand",
+    "summary_en": "An illustrated Arabic story told across a series of images about seeing the bigger picture before following the crowd."
+  },
+  {
+    "author": "Ahmed Hamed",
+    "role": "Frontend Engineer at Wafeq",
+    "link": "https://lnkd.in/p/dHbnsHMg",
+    "year": "2026",
+    "tag": "Mindset",
+    "title_en": "Between the past and the future",
+    "summary_en": "A short Arabic quote: don't let regret about what happened or fear of what's coming take over your focus."
+  },
+  {
+    "author": "Mahmoud Badr",
+    "role": "Construction Manager",
+    "link": "https://lnkd.in/p/d36jiQMK",
+    "year": "2026",
+    "tag": "Mindset",
+    "title_en": "Skill is only part of the equation",
+    "summary_en": "A reminder that success in any field needs humility — skill alone is a small share of the result."
+  },
+  {
+    "author": "Mohamed elbadry",
+    "role": "Frontend Developer (Angular)",
+    "link": "https://lnkd.in/p/dV69cps7",
+    "year": "2024",
+    "tag": "Frontend",
+    "title_en": "10 tools that save frontend developers time",
+    "summary_en": "unDraw, Squoosh, DevDocs, iHateRegex, Carbon, Animista and more, each with the problem it solves."
+  },
+  {
+    "author": "Abdallah Gomaa",
+    "role": "Front-End Developer at Cloud4Rain",
+    "link": "https://lnkd.in/p/d9YEBm-S",
+    "year": "2024",
+    "tag": "Career",
+    "title_en": "Interview Q&A for JavaScript, Angular, React and Vue",
+    "summary_en": "Links to curated interview question collections for the main frontend frameworks."
+  },
+  {
+    "author": "Ahmed Abdullah",
+    "role": "Full Stack Developer",
+    "link": "https://lnkd.in/p/dyiJfzpb",
+    "year": "2024",
+    "tag": "CSS",
+    "title_en": "Cleaner CSS selectors with :is()",
+    "summary_en": "Grouping states like :hover and :focus into one :is() rule instead of repeating the selector."
+  },
+  {
+    "author": "Abdallah Gomaa",
+    "role": "Front-End Developer at Cloud4Rain",
+    "link": "https://lnkd.in/p/db3sj8Dv",
+    "year": "2024",
+    "tag": "Tools",
+    "title_en": "VS Code extensions for frontend work — part 2",
+    "summary_en": "ESLint, Live Server, Import Cost, Stylelint, Quokka.js and others, with what each one does."
+  },
+  {
+    "author": "Abdallah Gomaa",
+    "role": "Front-End Developer at Cloud4Rain",
+    "link": "https://lnkd.in/p/diJ6cjxM",
+    "year": "2024",
+    "tag": "Tools",
+    "title_en": "VS Code extensions for frontend work — part 1",
+    "summary_en": "CSS Peek, Path Intellisense, Auto Rename Tag, Prettier and others that speed up everyday coding."
+  },
+  {
+    "author": "Ghareeb Elshaikh",
+    "role": "Software Engineer and content creator",
+    "link": "https://lnkd.in/p/duUAsu24",
+    "year": "2024",
+    "tag": "Career",
+    "title_en": "Manara: free interview prep for engineers",
+    "summary_en": "An overview of a free program that prepares engineers for interviews at global tech companies."
+  }
+]
