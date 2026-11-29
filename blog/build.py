@@ -4,6 +4,9 @@ Writes blog/<slug>.html for every post and refreshes the cards between the
 POSTS markers in commingsoon.html (the blog home). Run from anywhere:
     python blog/build.py
 Self-check: python blog/build.py --check  (builds, then asserts every post page and card exists)
+
+The site is English: each post keeps its original Arabic text in "body" and is shown from
+"body_en" (a faithful English translation). The build stops before writing anything if one is missing.
 """
 import html
 import json
@@ -14,7 +17,7 @@ import sys
 BLOG = pathlib.Path(__file__).resolve().parent
 ROOT = BLOG.parent
 HOME = ROOT / "commingsoon.html"
-VERSION = "20261129-blog-01"
+VERSION = "20261129-blog-02"
 
 
 def esc(s):
@@ -65,7 +68,7 @@ def nice_date(d):
 
 
 ARTICLE = """<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -76,36 +79,37 @@ ARTICLE = """<!DOCTYPE html>
     <meta property="og:description" content="{summary}">
     <link rel="icon" href="../imgs/icon1.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="blog.css?v={version}">
 </head>
 
 <body>
     <div class="loading"></div>
     <div class="wrap">
-        <header class="top" dir="ltr">
+        <header class="top">
             <a class="back" href="../commingsoon.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
             <a class="brand" href="https://mohamed-hossam.vercel.app/">MOHAMED <span>HOSSAM</span></a>
         </header>
 
         <article class="article">
-            <div class="article-head" dir="ltr">
+            <div class="article-head">
                 <div class="tags">{tags}</div>
                 <h1>{title}</h1>
                 <p class="meta">{date} · first published on LinkedIn · {impressions} impressions</p>
+                <p class="translated"><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from the original Arabic post on <a href="{linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
             </div>
             {media}
             <div class="article-body">
 {body}
             </div>
-            <div class="hashtags" dir="ltr">{hashtags}</div>
-            <div class="article-foot" dir="ltr">
+            <div class="hashtags">{hashtags}</div>
+            <div class="article-foot">
                 <a class="btn btn-primary" href="{linkedin}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> Comment on LinkedIn</a>
                 <a class="btn btn-ghost" href="../commingsoon.html">More posts</a>
             </div>
         </article>
 
-        <footer dir="ltr">
+        <footer>
             <span>© Mohamed Hossam · Muscat, Oman</span>
             <a href="https://mohamed-hossam.vercel.app/#contact">Get in touch</a>
         </footer>
@@ -159,11 +163,14 @@ def build_shares(home):
 def build():
     posts = sorted(json.loads((BLOG / "posts.json").read_text(encoding="utf-8")), key=lambda p: p["date"], reverse=True)
     for p in posts:
+        if not str(p.get("body_en", "")).strip():
+            sys.exit(f"post {p['slug']}: missing body_en (English translation of the Arabic body)")
+    for p in posts:
         page = ARTICLE.format(
             title=esc(p["title_en"]), summary=esc(p["summary_en"]), version=VERSION,
             tags="".join(f"<span>{esc(t)}</span>" for t in p["tags"]),
             date=nice_date(p["date"]), impressions=esc(p.get("impressions", "")),
-            media=media_html(p.get("media")), body=body_html(p["body"]),
+            media=media_html(p.get("media")), body=body_html(p["body_en"]),
             hashtags=" ".join(f"<span>#{esc(h)}</span>" for h in p.get("hashtags", [])),
             linkedin=linkedin_url(p))
         (BLOG / f"{p['slug']}.html").write_text(page, encoding="utf-8")
