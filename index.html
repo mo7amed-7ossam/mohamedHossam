@@ -9,7 +9,7 @@
     <!-- icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <!-- css -->
-    <link rel="stylesheet" href="css/style.css?v=20261117-contact-01">
+    <link rel="stylesheet" href="css/style.css?v=20261129-contact-02">
     <!-- page icon -->
     <link rel="icon" href="imgs/icon1.svg">
     <!-- font -->
@@ -1128,14 +1128,14 @@
                             <div class="data"><a href="mailto:mohamed.webdev2@gmail.com">mohamed.webdev2@gmail.com</a></div>
                         </div>
                         <div class="card">
-                            <div class="title"><i class="fa-solid fa-map"></i> <span>address</span></div>
-                            <div class="data">Muscat, Oman</div>
+                            <div class="title"><i class="fa-solid fa-location-dot"></i> <span>address</span></div>
+                            <div class="data"><a href="https://maps.google.com/?q=Muscat%2C%20Oman" target="_blank" rel="noopener noreferrer">Muscat, Oman</a></div>
                         </div>
                     </div>
 
                     <div class="contact-workspace">
                         <div class="contact-map-panel">
-                            <iframe
+                            <iframe title="Map of Muscat, Oman"
                                 src="https://maps.google.com/maps?q=Muscat%2C%20Oman&amp;output=embed"
                                 width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -1144,11 +1144,12 @@
                             <div class="large-title">
                                 Let's make your project brilliant!
                             </div>
+                            <p class="form-note">Tell me what you're building and I'll get back to you.</p>
 
                             <form>
-                                <input type="text" placeholder="full name" id="name">
-                                <input type="text" placeholder="email address or phone" id="mail">
-                                <textarea placeholder="your message" id="message"></textarea>
+                                <input type="text" placeholder="Full name" id="name" aria-label="Full name" autocomplete="name">
+                                <input type="text" placeholder="Email address or phone" id="mail" aria-label="Email address or phone">
+                                <textarea placeholder="Your message" id="message" aria-label="Your message"></textarea>
                                 <button type="button">send message <i
                                         class="fa-solid fa-arrow-right"></i></button>
 

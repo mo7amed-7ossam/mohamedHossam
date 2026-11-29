@@ -4200,57 +4200,83 @@
 /* Contact — compact ways to reach me, with map and message form as one workspace. */
 #contact.contact .containr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 14px;
     margin-bottom: 28px;
 }
 
-#contact.contact .containr .card {
-    min-width: 0;
-    min-height: 112px;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 20px;
-    border: 1px solid #9bd47c2e;
-    border-radius: 16px;
-    background: linear-gradient(145deg, #20251f 0%, #171917 76%);
-    transition: border-color .25s ease, transform .25s ease;
+@media (min-width: 1280px) {
+    /* email is the longest value; give it the wide middle column */
+    #contact.contact .containr {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    }
 }
 
-#contact.contact .containr .card:hover {
+/* Old rule gave each card width: calc((100% - 30px)/2), halving it inside its grid cell. */
+#contact.contact .containr .card {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 3px;
+    align-items: center;
+    padding: 18px;
+    border: 1px solid #9bd47c26;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #1f241e 0%, #161816 80%);
+    transition: border-color .25s ease, transform .25s ease, background .25s ease;
+}
+
+#contact.contact .containr .card:hover,
+#contact.contact .containr .card:focus-within {
     transform: translateY(-3px);
     border-color: #9bd47c80;
 }
 
 #contact.contact .containr .card .title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: contents;
 }
 
 #contact.contact .containr .card .title i {
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: #9bd47c1f;
     color: #9bd47c;
     font-size: 19px;
 }
 
 #contact.contact .containr .card .title span {
-    display: inline !important;
-    font-size: 13px;
-    letter-spacing: .04em;
-    opacity: .68;
+    display: block !important;
+    align-self: end;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .6;
 }
 
 #contact.contact .containr .card .data {
-    max-width: 100%;
-    font-size: clamp(13px, 1vw, 15px);
+    align-self: start;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
     letter-spacing: 0;
     overflow-wrap: anywhere;
 }
 
 #contact.contact .containr .card .data a {
     color: inherit;
+}
+
+#contact.contact .containr .card .data a:hover {
+    color: #9bd47c;
 }
 
 #contact.contact .contact-workspace {
@@ -4279,7 +4305,11 @@
     height: 100%;
     min-height: 410px;
     margin: 0;
-    filter: grayscale(1) invert(.86) hue-rotate(180deg) brightness(.82) contrast(.92);
+    filter: invert(.9) hue-rotate(180deg) saturate(.55) contrast(.95);
+}
+
+.light #contact.contact iframe {
+    filter: saturate(.7);
 }
 
 #contact.contact .contact-form-panel {
@@ -4287,13 +4317,25 @@
 }
 
 #contact.contact .contact-form-panel .large-title {
-    margin: 0 0 24px;
+    margin: 0 0 8px;
     font-size: clamp(22px, 2vw, 29px);
     line-height: 1.25;
 }
 
+#contact.contact .contact-form-panel .form-note {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: .62;
+}
+
 #contact.contact form {
     gap: 14px;
+}
+
+#contact.contact form input::placeholder,
+#contact.contact form textarea::placeholder {
+    text-transform: none;
 }
 
 #contact.contact form input {
@@ -4345,6 +4387,15 @@
 .light #contact.contact .containr .card {
     border-color: #4b994338;
     background: linear-gradient(145deg, #fff 0%, #f4f8f1 100%);
+}
+
+.light #contact.contact .containr .card .data {
+    color: #1d2a18;
+}
+
+.light #contact.contact .containr .card .title i {
+    background: #4b99431a;
+    color: #3f8a37;
 }
 
 .light #contact.contact .contact-map-panel,
