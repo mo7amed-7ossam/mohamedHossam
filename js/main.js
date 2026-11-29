@@ -175,6 +175,20 @@ $(document).ready(function () {
 
     // Visit report is sent when the visitor leaves, so it holds what they did.
     startVisitTracking();
+
+    // Side nav: mark the section currently in the middle of the screen.
+    if ("IntersectionObserver" in window) {
+        const navItems = {};
+        document.querySelectorAll(".side-nav .links a[href^='#']").forEach((a) => { navItems[a.getAttribute("href").slice(1)] = a.parentElement; });
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting || !navItems[e.target.id]) return;
+                Object.values(navItems).forEach((li) => li.classList.remove("active"));
+                navItems[e.target.id].classList.add("active");
+            });
+        }, { rootMargin: "-45% 0px -45% 0px" });
+        Object.keys(navItems).forEach((id) => { const el = document.getElementById(id); if (el) navObserver.observe(el); });
+    }
 });
 
 // Send email function using EmailJS
