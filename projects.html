@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Mohamed Hossam</title>
+    <meta name="description" content="Websites, business tools and prototypes by Mohamed Hossam, Lead Frontend Engineer and Oracle APEX Developer.">
+    <link rel="icon" href="imgs/icon1.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261129-projects-01">
+    <style>
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse 70% 50% at 50% -10%, #78cc6d22 0%, transparent 60%), #0c0c0c;
+        }
+
+        .loading { display: none !important; }
+        .page { width: min(1240px, 100% - 32px); margin: 0 auto; padding: 28px 0 56px; }
+        .page-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+        .page-back {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 16px; border: 1px solid #ffffff14; border-radius: 999px;
+            font-size: 14px; color: #a3aaa2 !important; text-decoration: none; transition: border-color .2s;
+        }
+
+        .page-back i { color: inherit !important; }
+        .page-back:hover { border-color: #78cc6d66; }
+        .page-brand { font-weight: 800; letter-spacing: 1px; font-size: 15px; text-decoration: none; }
+        .page-brand span { color: #78cc6d !important; }
+
+        .page-hero { padding: clamp(44px, 7vw, 72px) 0 clamp(30px, 4vw, 44px); max-width: 760px; }
+
+        .page-kicker {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 7px 14px; border: 1px solid #78cc6d40; border-radius: 999px;
+            background: #78cc6d1f; color: #78cc6d !important; font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+        }
+
+        .page-kicker i { font-size: 7px; color: inherit !important; }
+        .page-hero h1 { margin-top: 22px; font-size: clamp(34px, 5.4vw, 56px); line-height: 1.08; font-weight: 700; letter-spacing: -1px; }
+        .page-hero h1 em { font-style: normal; color: #78cc6d !important; }
+        .page-hero p { margin-top: 18px; max-width: 620px; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.7; color: #a3aaa2 !important; }
+
+        .page .projects { padding: 0 !important; }
+        .page .projects .project-feature-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .page .projects-fallback { color: #a3aaa2 !important; font-size: 15px; }
+        .page .projects-fallback a { color: #78cc6d !important; }
+
+        .page-foot { margin-top: 56px; padding-top: 22px; border-top: 1px solid #ffffff14; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }
+        .page-foot span { color: #a3aaa2 !important; }
+        .page-foot a { color: #78cc6d !important; text-decoration: none; }
+
+        @media (max-width: 1200px) {
+            .page .projects .project-feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 760px) {
+            .page .projects .project-feature-list { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 520px) {
+            .page-brand { display: none; }
+        }
+    </style>
+</head>
+
+<body class="dark">
+    <div class="loading"></div>
+
+    <div class="page">
+        <header class="page-top">
+            <a class="page-back" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+            <a class="page-brand" href="index.html">MOHAMED <span>HOSSAM</span></a>
+        </header>
+
+        <main>
+            <section class="page-hero">
+                <span class="page-kicker"><i class="fa-solid fa-circle" aria-hidden="true"></i> PROJECTS</span>
+                <h1>All <em>projects</em></h1>
+                <p>Websites, business tools, and prototypes built around different industries and real use cases.</p>
+            </section>
+
+            <!-- The cards are the same ones as on the home page: they are read from index.html, so there is one place to edit them. -->
+            <section class="projects" id="projects">
+                <p class="projects-fallback">Loading projects… If they don't appear, <a href="index.html#projects">see them on the home page</a>.</p>
+            </section>
+        </main>
+
+        <footer class="page-foot">
+            <span>© Mohamed Hossam · Muscat, Oman</span>
+            <a href="index.html#contact">Get in touch</a>
+        </footer>
+    </div>
+
+    <script>
+        fetch("index.html").then((r) => r.text()).then((html) => {
+            const list = new DOMParser().parseFromString(html, "text/html").querySelector("#projects .project-feature-list");
+            if (!list) return;
+            const section = document.getElementById("projects");
+            section.replaceChildren(document.importNode(list, true));
+        }).catch(() => {
+            document.getElementById("projects").innerHTML = '<p class="projects-fallback">Projects could not be loaded. <a href="projects.html">Try again</a> or <a href="index.html#projects">see featured projects</a>.</p>';
+        });
+    </script>
+    <script src="js/jquery-3.7.1.js"></script>
+    <script src="js/main.js?v=20261129-projects-01"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        emailjs.init({ publicKey: "oaYS_9Mjh3yy1ijEc" });
+    </script>
+</body>
+
+</html>

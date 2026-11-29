@@ -4652,3 +4652,11 @@
 .light .home-blog-foot .read, .light .home-blog-all { color: #3f8a37 }
 @media (max-width: 1100px) { .home-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 760px) { .home-blog-grid { grid-template-columns: minmax(0, 1fr); gap: 14px } }
+
+/* Home shows the first four projects; projects.html shows them all */
+.main-section #projects .project-feature:nth-child(n+5) { display: none }
+.projects .projects-all { min-height: 44px; margin-top: 28px; padding: 11px 20px; background: #78cc6d14; font-size: 14px }
+.light .projects .projects-all { background: #4b994314 }
+@media (max-width: 760px) {
+    .projects .project-feature-media img.project-feature-logo { padding: 64px 40px 26px }
+}
