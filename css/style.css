@@ -4611,13 +4611,7 @@
     }
 }
 
-/* Side nav: original three blocks; the section on screen is marked in green. */
-.dark .side-nav .links li.active,
-.light .side-nav .links li.active {
-    background-color: #78cc6d26;
-    box-shadow: inset 0 0 0 1px #78cc6d66;
-}
-
+/* Side nav: original three blocks; only the icon of the section on screen turns green. */
 .side-nav .links li.active i {
     color: #78cc6d;
 }
