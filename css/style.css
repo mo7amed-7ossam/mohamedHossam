@@ -4202,55 +4202,37 @@
     margin: 8% auto 6%;
 }
 
+/* One quiet text line: the pill and the stats row are already boxes, chips here crowded the card. */
 .site-body .main-section .profile .info-box .profile-work {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    margin-top: 10px;
+    gap: 2px 7px;
+    width: 86%;
+    margin: 12px auto 0;
     text-transform: none;
-    font-size: 12px;
-}
-
-.site-body .main-section .profile .info-box .profile-work-label {
-    opacity: .5;
-    margin-right: 2px;
-}
-
-.site-body .main-section .profile .info-box .profile-work-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border: 1px solid #ffffff1c;
-    border-radius: 999px;
-    background: #ffffff08;
+    font-size: 13px;
     font-weight: 600;
 }
 
-.site-body .main-section .profile .info-box .profile-work-chip i {
+.site-body .main-section .profile .info-box .profile-work i {
     color: #9bd47c;
     font-size: 11px;
 }
 
-.site-body .main-section .profile .info-box .profile-work-chip small {
-    font-size: 10.5px;
+.site-body .main-section .profile .info-box .profile-work-sep,
+.site-body .main-section .profile .info-box .profile-work small {
+    font-size: 11.5px;
     font-weight: 400;
-    opacity: .55;
+    opacity: .5;
 }
 
-.light .site-body .main-section .profile .info-box .profile-work-chip {
-    border-color: #0000001a;
-    background: #fff;
-}
-
-.light .site-body .main-section .profile .info-box .profile-work-chip i {
+.light .site-body .main-section .profile .info-box .profile-work i {
     color: #2e6b28;
 }
 
-.light .site-body .main-section .profile .info-box .profile-work-label,
-.light .site-body .main-section .profile .info-box .profile-work-chip small {
+.light .site-body .main-section .profile .info-box .profile-work small {
     color: #4a4a4a;
     opacity: 1;
 }
