@@ -345,27 +345,17 @@ function startVisitTracking() {
         if (label && visitActions.indexOf(label) === -1) visitActions.push(label);
     }, true);
 
-    // Synchronous on purpose: timers and promises may never run while the page unloads.
-    const report = () => {
-        if (report.sent) return;
-        const ms = Date.now() - visitStart;
-        if (ms < 5000) return; // bounces and bots
-        report.sent = true;
-
-        // Free plan is 200 emails/month shared with the contact form: one report per visitor per day.
-        const last = Number(store("localStorage", "portfolio-visit-sent") || 0);
-        if (Date.now() - last < 24 * 60 * 60 * 1000) return;
-        store("localStorage", "portfolio-visit-sent", String(Date.now()));
-        const count = Number(store("localStorage", "portfolio-visit-count") || 0) + 1;
-        store("localStorage", "portfolio-visit-count", String(count));
-
-        const params = Object.assign(visitorParams(visitorInfoValue || { ip: "" }), {
-            Duration: formatDuration(ms),
-            Sections: visitSections.join(" → ") || "Only the first screen",
-            Actions: visitActions.join(" · ") || "Just browsed",
-            VisitNumber: count === 1 ? "First visit" : "Visit #" + count + " from this browser",
-            Page: location.origin + location.pathname,
-        });
+    // Free plan is 200 emails/month shared with the contact form: each email kind once per visitor per day.
+    const DAY = 24 * 60 * 60 * 1000;
+    const dueToday = (key) => Date.now() - Number(store("localStorage", key) || 0) >= DAY;
+    const visitNumber = () => {
+        const count = Number(store("localStorage", "portfolio-visit-count") || 1);
+        return count === 1 ? "First visit" : "Visit #" + count + " from this browser";
+    };
+    const sendVisitEmail = (extra) => {
+        const d = visitorInfoValue || { ip: "" };
+        const params = Object.assign(visitorParams(d), { VisitNumber: visitNumber(), Page: location.origin + location.pathname }, extra);
+        params.Title = extra.Title + " · " + params.Location + (extra.TitleSuffix || "");
         // keepalive lets the request finish while the tab closes (body is ~1 KB, far under the 64 KB cap)
         fetch("https://api.emailjs.com/api/v1.0/email/send", {
             method: "POST",
@@ -373,6 +363,38 @@ function startVisitTracking() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ service_id: EMAILJS_SERVICE, template_id: EMAILJS_VISIT_TEMPLATE, user_id: EMAILJS_PUBLIC_KEY, template_params: params }),
         }).catch(() => { });
+    };
+
+    // 1) As soon as the site opens (waits up to 3s for the location).
+    if (dueToday("portfolio-open-sent")) {
+        store("localStorage", "portfolio-open-sent", String(Date.now()));
+        store("localStorage", "portfolio-visit-count", String(Number(store("localStorage", "portfolio-visit-count") || 0) + 1));
+        Promise.race([getVisitorInfo(), new Promise((r) => setTimeout(r, 3000))]).then(() => sendVisitEmail({
+            Stage: "SOMEONE JUST OPENED YOUR PORTFOLIO",
+            Title: "Opened now",
+            Duration: "Just now",
+            Sections: "Just arrived — a summary follows when they leave",
+            Actions: "—",
+        }));
+    }
+
+    // 2) When they leave: what they did. Best effort; phones sometimes kill the page first.
+    // Synchronous on purpose: timers and promises may never run while the page unloads.
+    const report = () => {
+        if (report.sent) return;
+        const ms = Date.now() - visitStart;
+        if (ms < 5000) return; // bounces and bots
+        report.sent = true;
+        if (!dueToday("portfolio-visit-sent")) return;
+        store("localStorage", "portfolio-visit-sent", String(Date.now()));
+        sendVisitEmail({
+            Stage: "VISIT SUMMARY",
+            Title: "Visit ended",
+            TitleSuffix: " · " + formatDuration(ms),
+            Duration: formatDuration(ms),
+            Sections: visitSections.join(" → ") || "Only the first screen",
+            Actions: visitActions.join(" · ") || "Just browsed",
+        });
     };
 
     // A quick tab switch should not end the visit: send only after 30s hidden, or on close.
