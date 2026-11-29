@@ -173,10 +173,8 @@ $(document).ready(function () {
         }
     });
 
-    // Capture additional browser data on load
-    window.onload = function () {
-        sendVisitData(); // Send visit data on page load
-    };
+    // Visit report is sent when the visitor leaves, so it holds what they did.
+    startVisitTracking();
 });
 
 // Send email function using EmailJS
@@ -186,17 +184,25 @@ function sendMail() {
     const messageV = document.getElementById("message").value;
 
     if (nameV && emailV && messageV) {
-        const params = {
-            name: nameV,
-            email: emailV,
-            message: messageV,
-        };
+        const contact = emailV.trim();
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+        const phone = contact.replace(/[^\d]/g, "");
+        const isPhone = !isEmail && phone.length >= 8 && phone.length <= 15;
 
-        const serviceID = "service_yf2vi5x";
-        const templateID = "template_pk5b7uz";
-
-        emailjs.send(serviceID, templateID, params)
+        // Location is a nice-to-have: never hold the message for more than 1.5s.
+        Promise.race([getVisitorInfo(), new Promise((r) => setTimeout(() => r({ ip: "" }), 1500))]).then((where) => {
+            const params = Object.assign(visitorParams(where), {
+                name: nameV,
+                email: contact,
+                message: messageV,
+                reply_to: isEmail ? contact : "",
+                ReplyLink: isEmail ? "mailto:" + contact : isPhone ? "https://api.whatsapp.com/send?phone=" + phone : "https://mohamed-hossam.vercel.app/",
+                ReplyLabel: isEmail ? "Reply by email" : isPhone ? "Reply on WhatsApp" : "No valid email or phone — check the message",
+            });
+            return emailjs.send(EMAILJS_SERVICE, EMAILJS_MESSAGE_TEMPLATE, params);
+        })
             .then((res) => {
+                if (visitActions.indexOf("Sent a message") === -1) visitActions.push("Sent a message");
                 document.getElementById("name").value = "";
                 document.getElementById("mail").value = "";
                 document.getElementById("message").value = "";
@@ -216,38 +222,164 @@ function sendMail() {
     }
 }
 
-// Send visit data function using EmailJS
-function sendVisitData() {
-    // Fetch IP address using ipify
-    fetch('https://api.ipify.org?format=json')
-        .then(response => response.json())
-        .then(data => {
-            const accessTime = new Date().toLocaleString();
-            const screenWidth = screen.width;
-            const screenHeight = screen.height;
-            const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-            const ipAddress = data.ip;
+// ---- Visit + message reports (EmailJS) ----
+const EMAILJS_SERVICE = "service_yf2vi5x";
+const EMAILJS_VISIT_TEMPLATE = "template_n0aalwa";
+const EMAILJS_MESSAGE_TEMPLATE = "template_pk5b7uz";
+const EMAILJS_PUBLIC_KEY = "oaYS_9Mjh3yy1ijEc";
+const SECTION_NAMES = { about: "About", skills: "Skills", services: "Services", pricing: "Pricing", projects: "Projects", resume: "Experience", contact: "Contact" };
 
-            const params = {
-                IPAddress: ipAddress,
-                AccessTime: accessTime,
-                ScreenWidth: screenWidth,
-                ScreenHeight: screenHeight,
-                TimeZone: timeZone,
-            };
+const visitStart = Date.now();
+const visitSections = [];
+const visitActions = [];
+let visitorInfo = null;
+let visitorInfoValue = null;
 
-            const serviceID = "service_yf2vi5x";
-            const templateID = "template_n0aalwa";
+function store(kind, key, value) {
+    try {
+        const s = window[kind];
+        if (value === undefined) return s.getItem(key);
+        s.setItem(key, value);
+    } catch (e) { return null; }
+}
 
-            emailjs.send(serviceID, templateID, params)
-                .then((res) => {
-                    console.log("Visit data sent successfully:", res.status, res.text);
-                })
-                .catch((err) => {
-                    console.error("Failed to send visit data:", err);
-                });
-        })
-        .catch(error => {
-            console.error('Error fetching IP address:', error);
+function flagEmoji(code) {
+    if (!/^[A-Za-z]{2}$/.test(code || "")) return "";
+    return String.fromCodePoint(...code.toUpperCase().split("").map((c) => 127397 + c.charCodeAt(0)));
+}
+
+// Location by IP. geojs is free, keyless and CORS-open; ipwho.is is the fallback (rate-limited).
+function getVisitorInfo() {
+    if (!visitorInfo) {
+        const fromGeojs = () => fetch("https://get.geojs.io/v1/ip/geo.json").then((r) => r.json()).then((d) => {
+            if (!d || !d.ip) throw new Error("geojs");
+            return { ip: d.ip, city: d.city, region: d.region !== d.city ? d.region : "", country: d.country, flag: { emoji: flagEmoji(d.country_code) }, latitude: d.latitude, longitude: d.longitude, connection: { org: d.organization_name } };
         });
+        const fromIpwho = () => fetch("https://ipwho.is/").then((r) => r.json()).then((d) => {
+            if (!d || !d.success) throw new Error("ipwho");
+            return d;
+        });
+        visitorInfo = fromGeojs().catch(fromIpwho).catch(() => ({ ip: "" }))
+            .then((d) => (visitorInfoValue = d));
+    }
+    return visitorInfo;
+}
+
+function describeDevice() {
+    const ua = navigator.userAgent;
+    const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Unknown OS";
+    const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+    const type = /Mobi|Android|iPhone/.test(ua) ? "Mobile" : /iPad|Tablet/.test(ua) ? "Tablet" : "Desktop";
+    return type + " · " + os + " · " + browser;
+}
+
+function describeSource() {
+    const ref = document.referrer;
+    if (!ref) return "Direct (typed the link or opened it from an app)";
+    try {
+        const host = new URL(ref).hostname.replace(/^www\./, "");
+        if (host === location.hostname) return "Direct";
+        return host;
+    } catch (e) { return ref; }
+}
+
+function formatDuration(ms) {
+    const s = Math.round(ms / 1000);
+    return s < 60 ? s + "s" : Math.floor(s / 60) + "m " + (s % 60) + "s";
+}
+
+function visitorParams(d) {
+    const place = [d.city, d.region, d.country].filter(Boolean).join(", ") || "Unknown location";
+    const conn = d.connection || {};
+    return {
+        Flag: (d.flag && d.flag.emoji) || "🌍",
+        Location: place,
+        Country: d.country || "Unknown",
+        Network: conn.org || conn.isp || "Unknown network",
+        MapLink: d.latitude ? "https://www.google.com/maps?q=" + d.latitude + "," + d.longitude : "https://ipwho.is/" + (d.ip || ""),
+        IPAddress: d.ip || "Unknown",
+        Device: describeDevice(),
+        Screen: screen.width + " × " + screen.height,
+        Language: navigator.language || "",
+        VisitorTime: new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) + " (" + Intl.DateTimeFormat().resolvedOptions().timeZone + ")",
+        MuscatTime: new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Muscat" }),
+        Source: describeSource(),
+    };
+}
+
+function startVisitTracking() {
+    // Owner opt-out: open the site once with ?me to stop reports from this browser.
+    if (/[?&]me\b/.test(location.search)) store("localStorage", "portfolio-me", "1");
+    if (store("localStorage", "portfolio-me") === "1") return;
+
+    getVisitorInfo();
+
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                const name = SECTION_NAMES[e.target.id];
+                if (e.isIntersecting && name && visitSections.indexOf(name) === -1) visitSections.push(name);
+            });
+        }, { rootMargin: "-45% 0px -45% 0px" }); // counted once it crosses the middle of the screen (long sections never reach a % threshold)
+        Object.keys(SECTION_NAMES).forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) io.observe(el);
+        });
+    }
+
+    document.addEventListener("click", (e) => {
+        const a = e.target.closest("a");
+        if (!a) return;
+        const href = a.getAttribute("href") || "";
+        let label = "";
+        if (/\.pdf$/i.test(href)) label = "Downloaded the CV";
+        else if (/whatsapp/i.test(href)) label = "Opened WhatsApp";
+        else if (/^mailto:/i.test(href)) label = "Clicked the email address";
+        else if (/^tel:/i.test(href)) label = "Clicked the phone number";
+        else if (/linkedin|github|facebook|instagram/i.test(href)) label = "Opened " + new URL(href, location.href).hostname.replace(/^www\./, "");
+        else if (a.closest(".projects")) {
+            const card = a.closest("article.project-feature");
+            const title = card && card.querySelector("h3");
+            label = "Opened project: " + (title ? title.textContent.trim() : href);
+        }
+        if (label && visitActions.indexOf(label) === -1) visitActions.push(label);
+    }, true);
+
+    // Synchronous on purpose: timers and promises may never run while the page unloads.
+    const report = () => {
+        if (report.sent) return;
+        const ms = Date.now() - visitStart;
+        if (ms < 5000) return; // bounces and bots
+        report.sent = true;
+
+        // Free plan is 200 emails/month shared with the contact form: one report per visitor per day.
+        const last = Number(store("localStorage", "portfolio-visit-sent") || 0);
+        if (Date.now() - last < 24 * 60 * 60 * 1000) return;
+        store("localStorage", "portfolio-visit-sent", String(Date.now()));
+        const count = Number(store("localStorage", "portfolio-visit-count") || 0) + 1;
+        store("localStorage", "portfolio-visit-count", String(count));
+
+        const params = Object.assign(visitorParams(visitorInfoValue || { ip: "" }), {
+            Duration: formatDuration(ms),
+            Sections: visitSections.join(" → ") || "Only the first screen",
+            Actions: visitActions.join(" · ") || "Just browsed",
+            VisitNumber: count === 1 ? "First visit" : "Visit #" + count + " from this browser",
+            Page: location.origin + location.pathname,
+        });
+        // keepalive lets the request finish while the tab closes (body is ~1 KB, far under the 64 KB cap)
+        fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ service_id: EMAILJS_SERVICE, template_id: EMAILJS_VISIT_TEMPLATE, user_id: EMAILJS_PUBLIC_KEY, template_params: params }),
+        }).catch(() => { });
+    };
+
+    // A quick tab switch should not end the visit: send only after 30s hidden, or on close.
+    let hiddenTimer = null;
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") hiddenTimer = setTimeout(report, 30000);
+        else clearTimeout(hiddenTimer);
+    });
+    window.addEventListener("pagehide", report);
 }
