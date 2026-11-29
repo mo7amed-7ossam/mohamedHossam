@@ -4313,13 +4313,13 @@
 }
 
 /* Sticky card is 100vh tall with buttons pinned to the bottom: drop extras on short screens. */
-@media (min-width: 993px) and (max-height: 780px) {
+@media (min-width: 993px) and (max-height: 745px) {
     .site-body .main-section .profile .info-box .profile-stats {
         display: none;
     }
 }
 
-@media (min-width: 993px) and (max-height: 690px) {
+@media (min-width: 993px) and (max-height: 665px) {
     .site-body .main-section .profile .info-box .profile-status {
         display: none;
     }
