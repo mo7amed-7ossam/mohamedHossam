@@ -4660,3 +4660,17 @@
 @media (max-width: 760px) {
     .projects .project-feature-media img.project-feature-logo { padding: 64px 40px 26px }
 }
+
+/* ===== Motion: soft scroll reveal + count-up (js/main.js adds html.anim; off for reduced motion) ===== */
+/* translate/scale (not transform) so the cards' own hover transform keeps working during the reveal */
+html.anim .rv {
+    opacity: 0;
+    translate: 0 22px;
+    transition: opacity .75s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s), translate .75s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s), scale .75s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s), transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+html.anim .rv.rv-side { translate: -18px 0 }
+html.anim .rv.rv-in { opacity: 1; translate: none; scale: none }
+.mini-information .num { font-variant-numeric: tabular-nums }
+@media (prefers-reduced-motion: reduce) {
+    html.anim .rv { opacity: 1; translate: none; transition: none }
+}

@@ -1,14 +1,72 @@
+// Motion: reveal sections and cards softly as they scroll in (each element once).
+const REVEAL = [
+    [".site-body .main-section .profile", "rv-side"],
+    [".hero .header .hello, .hero .header .description, .hero .header .mini-description, .hero .header .mini-information .card", ""],
+    [".mini-title, .large-title, .projects-intro, .pricing-intro, .tool-stack-intro, .soft-skills-intro, .home-blog-intro, .form-note", ""],
+    [".tech-group, .tool-stack-group, .soft-skill-card, .language-card, .service-card, .pricing-card, .project-feature, .home-blog-card, .projects-all, .home-blog-all", ""],
+    [".experience-slider, .courses .container .card, .testimonials .slider, .testimonials .more, .contact .containr .card, .contact-map-panel, .contact-form-panel", ""],
+    [".page-hero > *", ""],
+];
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let revealObserver = null;
+const oneColumn = window.matchMedia && window.matchMedia("(max-width: 760px)").matches; // no stagger on phones
+function portfolioReveal(root) {
+    if (!revealObserver) return;
+    REVEAL.forEach(([sel, extra]) => {
+        (root || document).querySelectorAll(sel).forEach((el) => {
+            if (el.classList.contains("rv") || el.dataset.rvDone) return;
+            // Stagger siblings of the same kind: 0, 70, 140 ms… (capped)
+            const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.matches(sel)) : [el];
+            if (!oneColumn) el.style.setProperty("--rv-d", Math.min(sibs.indexOf(el), 5) * 0.07 + "s");
+            el.classList.add("rv");
+            if (extra) el.classList.add(extra);
+            revealObserver.observe(el);
+        });
+    });
+}
+window.portfolioReveal = portfolioReveal;
+
+// Count 34 / 5+ / 230+ up from zero the first time the hero is seen.
+function countUp(el) {
+    const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+    if (!m || reduceMotion) return;
+    const end = Number(m[1]), suffix = m[2], start = performance.now(), dur = 1300;
+    el.style.minWidth = el.offsetWidth + "px"; // keep the final width while counting
+    const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3))) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}
+
+if ("IntersectionObserver" in window && !reduceMotion) {
+    document.documentElement.classList.add("anim");
+    revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            revealObserver.unobserve(el);
+            el.classList.add("rv-in");
+            if (el.matches(".mini-information .card")) el.querySelectorAll(".num").forEach(countUp);
+            // Hand the element back to its own hover/transition styles once it has arrived.
+            setTimeout(() => { el.classList.remove("rv", "rv-in", "rv-side"); el.style.removeProperty("--rv-d"); el.dataset.rvDone = "1"; }, 1300);
+        });
+    }, { threshold: 0 }); // any visible pixel reveals it, so nothing can stay hidden
+}
+
 document.onreadystatechange = function () {
     if (document.readyState !== "complete") {
         document.querySelector("body").style.overflow = "hidden";
         document.querySelector(".loading").style.visibility = "visible";
     } else {
-        $(".loading").fadeOut();
+        $(".loading").fadeOut(400, () => portfolioReveal());
         document.querySelector("body").style.overflow = "visible";
     }
 };
 
 $(document).ready(function () {
+    if (!document.querySelector(".loading") || getComputedStyle(document.querySelector(".loading")).display === "none") portfolioReveal();
     // let screenWidth = $(window).width();
     // console.log(screenWidth);
 
@@ -203,6 +261,7 @@ $(document).ready(function () {
                 foot.appendChild(el("span", "read")).innerHTML = 'Read <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
                 blogGrid.appendChild(card);
             });
+            portfolioReveal(blogGrid.parentElement);
         }).catch(() => { });
     }
 

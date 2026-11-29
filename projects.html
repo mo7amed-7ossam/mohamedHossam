@@ -9,7 +9,7 @@
     <link rel="icon" href="imgs/icon1.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261129-projects-01">
+    <link rel="stylesheet" href="css/style.css?v=20261129-anim-02">
     <style>
         body {
             min-height: 100vh;
@@ -101,12 +101,13 @@
             if (!list) return;
             const section = document.getElementById("projects");
             section.replaceChildren(document.importNode(list, true));
+            if (window.portfolioReveal) portfolioReveal(section);
         }).catch(() => {
             document.getElementById("projects").innerHTML = '<p class="projects-fallback">Projects could not be loaded. <a href="projects.html">Try again</a> or <a href="index.html#projects">see featured projects</a>.</p>';
         });
     </script>
     <script src="js/jquery-3.7.1.js"></script>
-    <script src="js/main.js?v=20261129-projects-01"></script>
+    <script src="js/main.js?v=20261129-anim-02"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         emailjs.init({ publicKey: "oaYS_9Mjh3yy1ijEc" });
