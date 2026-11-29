@@ -173,6 +173,39 @@ $(document).ready(function () {
         }
     });
 
+    // Home: latest blog posts, read from the same posts.json the blog is built from.
+    const blogGrid = document.querySelector("[data-blog-latest]");
+    if (blogGrid && window.fetch) {
+        fetch("blog/posts.json").then((r) => r.json()).then((posts) => {
+            const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+            const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+            posts.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3).forEach((p) => {
+                const card = el("a", "home-blog-card");
+                card.href = "blog/" + p.slug + ".html";
+                const m = p.media || {};
+                const src = m.type === "video" ? m.poster : m.src;
+                if (src) {
+                    const thumb = el("span", "home-blog-thumb");
+                    const img = el("img");
+                    img.src = "blog/" + src; img.alt = ""; img.loading = "lazy";
+                    thumb.appendChild(img);
+                    if (m.type === "video") thumb.appendChild(el("span", "home-blog-play")).innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i> Video';
+                    card.appendChild(thumb);
+                }
+                const body = card.appendChild(el("span", "home-blog-body"));
+                const tags = body.appendChild(el("span", "home-blog-tags"));
+                (p.tags || []).slice(0, 2).forEach((t) => tags.appendChild(el("span", "", t)));
+                body.appendChild(el("h3", "", p.title_en));
+                body.appendChild(el("p", "", p.summary_en));
+                const [y, mo, d] = p.date.split("-");
+                const foot = body.appendChild(el("span", "home-blog-foot"));
+                foot.appendChild(el("span", "meta", months[mo - 1] + " " + Number(d) + ", " + y));
+                foot.appendChild(el("span", "read")).innerHTML = 'Read <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+                blogGrid.appendChild(card);
+            });
+        }).catch(() => { });
+    }
+
     // Visit report is sent when the visitor leaves, so it holds what they did.
     startVisitTracking();
 
@@ -241,7 +274,7 @@ const EMAILJS_SERVICE = "service_yf2vi5x";
 const EMAILJS_VISIT_TEMPLATE = "template_n0aalwa";
 const EMAILJS_MESSAGE_TEMPLATE = "template_pk5b7uz";
 const EMAILJS_PUBLIC_KEY = "oaYS_9Mjh3yy1ijEc";
-const SECTION_NAMES = { about: "About", skills: "Skills", services: "Services", pricing: "Pricing", projects: "Projects", resume: "Experience", contact: "Contact" };
+const SECTION_NAMES = { about: "About", skills: "Skills", services: "Services", pricing: "Pricing", projects: "Projects", blog: "Blog", resume: "Experience", contact: "Contact" };
 
 const visitStart = Date.now();
 const visitSections = [];
@@ -351,6 +384,7 @@ function startVisitTracking() {
         else if (/^mailto:/i.test(href)) label = "Clicked the email address";
         else if (/^tel:/i.test(href)) label = "Clicked the phone number";
         else if (/linkedin|github|facebook|instagram/i.test(href)) label = "Opened " + new URL(href, location.href).hostname.replace(/^www\./, "");
+        else if (a.closest(".home-blog-card")) label = "Opened blog post: " + a.querySelector("h3").textContent.trim();
         else if (a.closest(".projects")) {
             const card = a.closest("article.project-feature");
             const title = card && card.querySelector("h3");
