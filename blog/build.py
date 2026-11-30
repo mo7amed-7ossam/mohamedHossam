@@ -77,7 +77,9 @@ ARTICLE = """<!DOCTYPE html>
     <meta name="description" content="{summary}">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{summary}">
-    <link rel="icon" href="../imgs/icon1.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../imgs/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../imgs/favicon-192.png">
+    <link rel="apple-touch-icon" href="../imgs/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="blog.css?v={version}">
