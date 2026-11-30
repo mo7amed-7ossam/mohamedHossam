@@ -106,7 +106,7 @@ document.onreadystatechange = function () {
         document.querySelector(".loading").style.visibility = "visible";
     } else {
         const ld = document.querySelector(".loading");
-        const wait = ld.classList.contains("quick") ? 0 : Math.max(0, 3350 - (performance.now() - (window.__m7t || 0))); // let the intro play
+        const wait = ld.classList.contains("quick") ? 0 : Math.max(0, 3650 - (performance.now() - (window.__m7t || 0))); // let the intro play
         const done = () => { clearTimeout(tm); ld.onclick = null; ld.classList.contains("quick") ? quickOut(ld) : introHandoff(ld); };
         const tm = setTimeout(done, wait); ld.onclick = done; // a click skips ahead
         document.querySelector("body").style.overflow = "visible";
