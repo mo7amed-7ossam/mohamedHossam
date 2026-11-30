@@ -31,7 +31,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .back:hover { color: var(--ink); border-color: #78cc6d66; }
-.brand { font-weight: 800; letter-spacing: 1px; font-size: 15px; }
+.brand-m7 { width: 30px; height: 24px; flex: none; margin-right: 10px; } .brand { display: inline-flex; align-items: center; white-space: pre; font-weight: 800; letter-spacing: 1px; font-size: 15px; }
 .brand span { color: var(--green); }
 
 .article { margin-top: clamp(40px, 7vw, 72px); }

@@ -17,7 +17,7 @@ import sys
 BLOG = pathlib.Path(__file__).resolve().parent
 ROOT = BLOG.parent
 HOME = ROOT / "commingsoon.html"
-VERSION = "20261129-blog-02"
+VERSION = "20261130-brand-01"
 
 
 def esc(s):
@@ -97,7 +97,7 @@ ARTICLE = """<!DOCTYPE html>
     <div class="wrap">
         <header class="top">
             <a class="back" href="../commingsoon.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
-            <a class="brand" href="https://mohamed-hossam.vercel.app/">MOHAMED <span>HOSSAM</span></a>
+            <a class="brand" href="https://mohamed-hossam.vercel.app/"><svg class="brand-m7" viewBox="8 18 84 68" aria-hidden="true"><path d="M14 80 V24 H34 L50 58" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 58 L66 24 H86 V80" fill="none" stroke="#78cc6d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>MOHAMED <span>HOSSAM</span></a>
         </header>
 
         <article class="article">
