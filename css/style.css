@@ -4674,3 +4674,59 @@ html.anim .rv.rv-in { opacity: 1; translate: none; scale: none }
 @media (prefers-reduced-motion: reduce) {
     html.anim .rv { opacity: 1; translate: none; transition: none }
 }
+
+/* ===== Worked with: two slow logo rows moving in opposite directions ===== */
+.clients { padding: 80px 0 }
+.clients .mini-title, .clients .large-title, .clients .clients-intro { margin-left: 50px; margin-right: 50px }
+.clients .large-title { margin-bottom: 14px }
+.clients-intro { max-width: 640px; margin-bottom: 32px; color: #aeb3b0; font-size: 14px; line-height: 1.7; letter-spacing: 0 }
+.clients-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.clients-marquee + .clients-marquee { margin-top: 14px }
+.clients-track { display: flex; width: max-content; animation: clients-scroll 55s linear infinite }
+.clients-marquee-reverse .clients-track { animation-direction: reverse; animation-duration: 62s }
+.clients-marquee:hover .clients-track { animation-play-state: paused }
+@keyframes clients-scroll { to { transform: translateX(-50%) } }
+.client {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 176px;
+    height: 76px;
+    margin-right: 14px; /* margin, not gap, so both halves of the loop are the same width */
+    padding: 12px 24px;
+    border: 1px solid #ffffff14;
+    border-radius: 16px;
+    background: #f4f6f3;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.client img {
+    max-width: 100%;
+    max-height: 46px;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* drops the white/grey backgrounds of the JPG logos */
+    filter: grayscale(1) contrast(1.15);
+    opacity: .88;
+    transition: filter .3s ease, opacity .3s ease;
+}
+.client:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #00000033 }
+.client:hover img { filter: none; opacity: 1 }
+.client-dark { background: #1d211e; border-color: #ffffff1f }
+.client-dark img { mix-blend-mode: normal } /* white logos */
+.client-text span { color: #3b4640; font-size: 16px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; transition: color .3s }
+.client-text:hover span { color: #2f7a28 }
+.light .client { border-color: #15231c14; box-shadow: 0 6px 18px #13251a0d }
+.light .clients-intro { color: #5d6961 }
+@media (max-width: 760px) {
+    .hero>.clients { padding: 40px 0 !important } /* beats the generic .hero>section mobile padding */
+    .clients .mini-title, .clients .large-title, .clients .clients-intro { margin-left: 15px; margin-right: 15px }
+    .client { width: 140px; height: 64px; padding: 10px 18px }
+    .client img { max-height: 38px }
+}
+@media (prefers-reduced-motion: reduce) {
+    .clients-track { animation: none; flex-wrap: wrap; width: auto; padding: 0 50px }
+    .clients-track [aria-hidden="true"] { display: none }
+}

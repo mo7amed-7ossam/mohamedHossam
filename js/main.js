@@ -2,7 +2,7 @@
 const REVEAL = [
     [".site-body .main-section .profile", "rv-side"],
     [".hero .header .hello, .hero .header .description, .hero .header .mini-description, .hero .header .mini-information .card", ""],
-    [".mini-title, .large-title, .projects-intro, .pricing-intro, .tool-stack-intro, .soft-skills-intro, .home-blog-intro, .form-note", ""],
+    [".mini-title, .large-title, .clients-intro, .clients-marquee, .projects-intro, .pricing-intro, .tool-stack-intro, .soft-skills-intro, .home-blog-intro, .form-note", ""],
     [".tech-group, .tool-stack-group, .soft-skill-card, .language-card, .service-card, .pricing-card, .project-feature, .home-blog-card, .projects-all, .home-blog-all", ""],
     [".experience-slider, .courses .container .card, .testimonials .slider, .testimonials .more, .contact .containr .card, .contact-map-panel, .contact-form-panel", ""],
     [".page-hero > *", ""],
@@ -231,6 +231,18 @@ $(document).ready(function () {
         }
     });
 
+    // Logo rows loop seamlessly: append a hidden copy so translateX(-50%) lands on the start again.
+    document.querySelectorAll(".clients-track").forEach((track) => {
+        Array.from(track.children).forEach((li) => {
+            const copy = li.cloneNode(true);
+            copy.setAttribute("aria-hidden", "true");
+            copy.removeAttribute("title");
+            const img = copy.querySelector("img");
+            if (img) img.alt = "";
+            track.appendChild(copy);
+        });
+    });
+
     // Home: latest blog posts, read from the same posts.json the blog is built from.
     const blogGrid = document.querySelector("[data-blog-latest]");
     if (blogGrid && window.fetch) {
@@ -333,7 +345,7 @@ const EMAILJS_SERVICE = "service_yf2vi5x";
 const EMAILJS_VISIT_TEMPLATE = "template_n0aalwa";
 const EMAILJS_MESSAGE_TEMPLATE = "template_pk5b7uz";
 const EMAILJS_PUBLIC_KEY = "oaYS_9Mjh3yy1ijEc";
-const SECTION_NAMES = { about: "About", skills: "Skills", services: "Services", pricing: "Pricing", projects: "Projects", blog: "Blog", resume: "Experience", contact: "Contact" };
+const SECTION_NAMES = { about: "About", clients: "Worked with", skills: "Skills", services: "Services", pricing: "Pricing", projects: "Projects", blog: "Blog", resume: "Experience", contact: "Contact" };
 
 const visitStart = Date.now();
 const visitSections = [];
