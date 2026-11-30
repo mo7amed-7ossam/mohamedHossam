@@ -345,7 +345,7 @@ const EMAILJS_SERVICE = "service_yf2vi5x";
 const EMAILJS_VISIT_TEMPLATE = "template_n0aalwa";
 const EMAILJS_MESSAGE_TEMPLATE = "template_pk5b7uz";
 const EMAILJS_PUBLIC_KEY = "oaYS_9Mjh3yy1ijEc";
-const SECTION_NAMES = { about: "About", clients: "Worked with", skills: "Skills", services: "Services", pricing: "Pricing", projects: "Projects", blog: "Blog", resume: "Experience", contact: "Contact" };
+const SECTION_NAMES = { about: "About", skills: "Skills", services: "Services", pricing: "Pricing", projects: "Projects", blog: "Blog", resume: "Experience", clients: "Worked with", contact: "Contact" };
 
 const visitStart = Date.now();
 const visitSections = [];
