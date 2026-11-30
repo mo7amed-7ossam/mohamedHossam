@@ -75,8 +75,15 @@ ARTICLE = """<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title} | Mohamed Hossam</title>
     <meta name="description" content="{summary}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mohamed Hossam">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{summary}">
+    <meta property="og:url" content="{page_url}">
+    <meta property="og:image" content="{og_image}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{og_image}">
+    <link rel="canonical" href="{page_url}">
     <link rel="icon" type="image/png" sizes="32x32" href="../imgs/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../imgs/favicon-192.png">
     <link rel="apple-touch-icon" href="../imgs/apple-touch-icon.png">
@@ -133,6 +140,28 @@ CARD = """                    <a class="post" href="blog/{slug}.html">
                     </a>"""
 
 
+SITE = "https://mohamed-hossam.vercel.app"
+
+
+def og_image(p):
+    """Link-preview image: the post's own picture (or video poster), else the site card."""
+    m = p.get("media") or {}
+    src = m.get("poster") if m.get("type") == "video" else m.get("src")
+    if src and src.lower().endswith(".png"):
+        # WhatsApp skips large previews: use a light 1200px JPG copy (made once, next to the PNG)
+        jpg = src[:-4] + "-og.jpg"
+        if not (BLOG / jpg).exists():
+            try:
+                from PIL import Image
+                im = Image.open(BLOG / src).convert("RGB")
+                im.thumbnail((1200, 1200))
+                im.save(BLOG / jpg, quality=84, optimize=True, progressive=True)
+            except Exception:
+                jpg = src  # no Pillow: fall back to the PNG
+        src = jpg
+    return f"{SITE}/blog/{src}" if src else f"{SITE}/imgs/og-image.jpg"
+
+
 def thumb_html(p):
     m = p.get("media") or {}
     src = m.get("poster") if m.get("type") == "video" else m.get("src")
@@ -169,6 +198,7 @@ def build():
             sys.exit(f"post {p['slug']}: missing body_en (English translation of the Arabic body)")
     for p in posts:
         page = ARTICLE.format(
+            page_url=f"{SITE}/blog/{p['slug']}.html", og_image=og_image(p),
             title=esc(p["title_en"]), summary=esc(p["summary_en"]), version=VERSION,
             tags="".join(f"<span>{esc(t)}</span>" for t in p["tags"]),
             date=nice_date(p["date"]), impressions=esc(p.get("impressions", "")),
