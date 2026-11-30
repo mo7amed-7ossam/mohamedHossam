@@ -4759,3 +4759,27 @@ html.anim .rv.rv-in { opacity: 1; translate: none; scale: none }
 
 /* Management Systems: the main service spans the full row above the other four */
 .services .service-card-wide { grid-column: 1 / -1; min-height: 0 }
+
+/* ===== Brand mark: M made of a mirrored 7 and a 7 (mo7amed 7ossam) ===== */
+.brand-mark svg, .loading-mark svg { display: block; width: 100%; height: 100% }
+.brand-mark path, .loading-mark path { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round }
+.m7-a { stroke: #f2f4f1 } .m7-b { stroke: #78cc6d }
+.light .m7-a { stroke: #151815 } .light .m7-b { stroke: #4b9943 }
+.side-nav .brand-mark {
+    aspect-ratio: 1/.9; border-radius: 26px; display: grid; place-items: center; padding: 0 17px;
+    transition: box-shadow .3s, transform .3s
+}
+.side-nav .brand-mark path { transition: transform .35s cubic-bezier(.3,1.6,.5,1) }
+.side-nav .brand-mark:hover { box-shadow: 0 0 0 1px #78cc6d55, 0 8px 24px #78cc6d26 }
+.side-nav .brand-mark:hover .m7-a { transform: translateY(-3px) }
+.side-nav .brand-mark:hover .m7-b { transform: translateY(3px) }
+.side-nav .brand-mark:focus-visible { box-shadow: 0 0 0 2px #78cc6d }
+.loading { background-color: #111311 }
+.loading-mark { width: 72px; height: 72px; margin: auto }
+.loading-mark path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: m7draw 1.1s cubic-bezier(.65,0,.35,1) forwards, m7pulse 1.6s 1.2s ease-in-out infinite }
+.loading-mark .m7-b { animation-delay: .35s, 1.2s }
+.loading .m7-a { stroke: #f2f4f1 } .loading .m7-b { stroke: #78cc6d }
+@keyframes m7draw { to { stroke-dashoffset: 0 } }
+@keyframes m7pulse { 50% { opacity: .55 } }
+@media (prefers-reduced-motion: reduce) { .loading-mark path { animation: none; stroke-dashoffset: 0 } .side-nav .brand-mark path { transition: none } }
+@media (max-width: 600px) { .side-nav .brand-mark { display: none } }
