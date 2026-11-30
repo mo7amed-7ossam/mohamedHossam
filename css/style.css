@@ -4730,3 +4730,29 @@ html.anim .rv.rv-in { opacity: 1; translate: none; scale: none }
     .clients-track { animation: none; flex-wrap: wrap; width: auto; padding: 0 50px }
     .clients-track [aria-hidden="true"] { display: none }
 }
+
+/* Testimonials: any number of cards. main.js sets --n; two visible on desktop, one on phones */
+.testimonials .slider .slides { width: calc(var(--n, 5) * 50%) }
+.testimonials .slider .slides .box { width: calc((100% - (var(--n, 5) - 1) * 30px) / var(--n, 5)) }
+.testimonials .slider .btns button.slide5-btn { display: block }
+.testimonials .slider .btns button:last-child { display: none }
+@media (max-width: 768px) {
+    .testimonials .slider .slides { width: calc(var(--n, 5) * 100%) }
+    .testimonials .slider .slides .box { width: calc(100% / var(--n, 5)) }
+    .testimonials .slider .btns button:last-child { display: block }
+}
+.testimonials .acc-initials {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #78cc6d55;
+    border-radius: 50%;
+    background: #78cc6d1a;
+    color: #8cda82 !important;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+.light .testimonials .acc-initials { color: #3f8a37 !important }

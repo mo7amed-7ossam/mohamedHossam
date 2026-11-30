@@ -166,36 +166,23 @@ $(document).ready(function () {
         updateExperienceSlider();
     }
 
-    // Testimonials slider buttons
-    $(".testimonials .slider .large-screen .slide1-btn").click(function () {
-        $(".testimonials .slider .slides").css({ transform: "translateX(0px)" });
-        $(".testimonials .slider .large-screen button").removeClass("active");
+    // Testimonials slider: works for any number of cards (two visible on desktop, one on phones)
+    const testimonialButtons = $(".testimonials .slider .large-screen button");
+    const testimonialSlides = document.querySelector(".testimonials .slider .slides");
+    const testimonialCount = testimonialSlides ? testimonialSlides.children.length : 5;
+    if (testimonialSlides) testimonialSlides.style.setProperty("--n", testimonialCount);
+    const showTestimonial = () => {
+        const i = Math.max(0, testimonialButtons.index(testimonialButtons.filter(".active")));
+        const boxes = testimonialSlides ? testimonialSlides.children : [];
+        const step = boxes.length > 1 ? boxes[1].offsetLeft - boxes[0].offsetLeft : 0; // card width + gap, exact
+        $(".testimonials .slider .slides").css({ transform: `translateX(${-i * step}px)` });
+    };
+    testimonialButtons.click(function () {
+        testimonialButtons.removeClass("active");
         $(this).addClass("active");
+        showTestimonial();
     });
-
-    $(".testimonials .slider .large-screen .slide2-btn").click(function () {
-        $(".testimonials .slider .slides").css({ transform: "translateX(calc(-100% / 5))" });
-        $(".testimonials .slider .large-screen button").removeClass("active");
-        $(this).addClass("active");
-    });
-
-    $(".testimonials .slider .large-screen .slide3-btn").click(function () {
-        $(".testimonials .slider .slides").css({ transform: "translateX(calc(-100% / 5 * 2))" });
-        $(".testimonials .slider .large-screen button").removeClass("active");
-        $(this).addClass("active");
-    });
-
-    $(".testimonials .slider .large-screen .slide4-btn").click(function () {
-        $(".testimonials .slider .slides").css({ transform: "translateX(calc(-100% / 5 * 3))" });
-        $(".testimonials .slider .large-screen button").removeClass("active");
-        $(this).addClass("active");
-    });
-
-    $(".testimonials .slider .large-screen .slide5-btn").click(function () {
-        $(".testimonials .slider .slides").css({ transform: "translateX(calc(-100% / 5 * 4))" });
-        $(".testimonials .slider .large-screen button").removeClass("active");
-        $(this).addClass("active");
-    });
+    window.addEventListener("resize", showTestimonial);
 
     // Menu button
     $(".menu-btn").click(function () {
