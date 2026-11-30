@@ -4756,3 +4756,6 @@ html.anim .rv.rv-in { opacity: 1; translate: none; scale: none }
     letter-spacing: .04em;
 }
 .light .testimonials .acc-initials { color: #3f8a37 !important }
+
+/* Management Systems: the main service spans the full row above the other four */
+.services .service-card-wide { grid-column: 1 / -1; min-height: 0 }
