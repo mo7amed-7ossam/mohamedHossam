@@ -67,7 +67,8 @@ document.onreadystatechange = function () {
         document.querySelector("body").style.overflow = "hidden";
         document.querySelector(".loading").style.visibility = "visible";
     } else {
-        $(".loading").fadeOut(400, () => portfolioReveal());
+        const ld = document.querySelector(".loading"); const wait = ld.classList.contains("quick") ? 0 : Math.max(0, 3400 - (performance.now() - (window.__m7t || 0))); // let the intro finish
+        setTimeout(() => $(".loading").fadeOut(500, () => portfolioReveal()), wait);
         document.querySelector("body").style.overflow = "visible";
     }
 };
