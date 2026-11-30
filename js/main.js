@@ -28,10 +28,12 @@ window.portfolioReveal = portfolioReveal;
 
 // Count 34 / 5+ / 230+ up from zero the first time the hero is seen.
 function countUp(el) {
-    const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+    const m = (el.dataset.final || el.textContent.trim()).match(/^(\d+)(.*)$/);
     if (!m || reduceMotion) return;
     const end = Number(m[1]), suffix = m[2], start = performance.now(), dur = 1300;
+    el.textContent = m[0];
     el.style.minWidth = el.offsetWidth + "px"; // keep the final width while counting
+    el.textContent = "0" + suffix;
     const tick = (now) => {
         const t = Math.min(1, (now - start) / dur);
         el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3))) + suffix;
@@ -54,6 +56,11 @@ if ("IntersectionObserver" in window && !reduceMotion) {
         });
     }, { threshold: 0 }); // any visible pixel reveals it, so nothing can stay hidden
 }
+
+if (revealObserver) document.querySelectorAll(".mini-information .num").forEach((el) => {
+    const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+    if (m) { el.dataset.final = m[0]; el.textContent = "0" + m[2]; } // shown as 0 until the count-up runs
+});
 
 document.onreadystatechange = function () {
     if (document.readyState !== "complete") {
@@ -163,6 +170,9 @@ $(document).ready(function () {
         });
 
         window.addEventListener("resize", updateExperienceSlider);
+        autoSlide(experienceSlider, () => {
+            if (next.disabled) { firstVisible = 0; updateExperienceSlider(); } else firstVisible++, updateExperienceSlider();
+        });
         updateExperienceSlider();
     }
 
@@ -183,6 +193,12 @@ $(document).ready(function () {
         showTestimonial();
     });
     window.addEventListener("resize", showTestimonial);
+    const testimonialSlider = document.querySelector(".testimonials .slider");
+    if (testimonialSlider) autoSlide(testimonialSlider, () => {
+        const visible = testimonialButtons.filter(":visible");
+        const i = visible.index(visible.filter(".active"));
+        visible.eq((i + 1) % visible.length).trigger("click", [true]);
+    });
 
     // Menu button
     $(".menu-btn").click(function () {
@@ -281,6 +297,18 @@ $(document).ready(function () {
         Object.keys(navItems).forEach((id) => { const el = document.getElementById(id); if (el) navObserver.observe(el); });
     }
 });
+
+// Sliders move on their own every 5s while on screen; hovering pauses, using the controls stops it.
+function autoSlide(slider, step) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let hover = false, visible = true, stopped = false;
+    slider.addEventListener("mouseenter", () => { hover = true; });
+    slider.addEventListener("mouseleave", () => { hover = false; });
+    slider.addEventListener("click", (e) => { if (e.isTrusted) stopped = true; });
+    slider.addEventListener("keydown", () => { stopped = true; });
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(slider);
+    setInterval(() => { if (!hover && visible && !stopped && !document.hidden) step(); }, 5000);
+}
 
 // Send email function using EmailJS
 function sendMail() {
