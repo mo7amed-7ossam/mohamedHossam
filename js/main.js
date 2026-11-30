@@ -6,6 +6,7 @@ const REVEAL = [
     [".tech-group, .tool-stack-group, .soft-skill-card, .language-card, .service-card, .pricing-card, .project-feature, .home-blog-card, .projects-all, .home-blog-all", ""],
     [".experience-slider, .courses .container .card, .testimonials .slider, .testimonials .more, .contact .containr .card, .contact-map-panel, .contact-form-panel", ""],
     [".page-hero > *", ""],
+    [".site-body .side-nav > *", "rv-side"],
 ];
 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let revealObserver = null;
@@ -62,14 +63,46 @@ if (revealObserver) document.querySelectorAll(".mini-information .num").forEach(
     if (m) { el.dataset.final = m[0]; el.textContent = "0" + m[2]; } // shown as 0 until the count-up runs
 });
 
+function quickOut(ld) {
+    ld.classList.add("out");
+    setTimeout(() => { ld.style.display = "none"; document.documentElement.classList.remove("intro-on"); portfolioReveal(); }, 600);
+}
+
+// Hand the intro over to the page: the name lifts away, the M flies into its place in the side nav,
+// and the page cascades in behind it, so the two read as one movement.
+function introHandoff(ld) {
+    const mark = ld.querySelector(".loading-mark");
+    const target = document.querySelector(".side-nav .brand-mark svg");
+    ld.classList.add("handoff");
+    mark.style.animation = "none"; mark.style.transform = "none"; // hold where the intro left it
+    setTimeout(() => {
+        if (target && target.getClientRects().length) {
+            const a = mark.getBoundingClientRect(), r = target.getBoundingClientRect();
+            const dx = r.left + r.width / 2 - (a.left + a.width / 2), dy = r.top + r.height / 2 - (a.top + a.height / 2);
+            mark.style.transition = "transform .95s cubic-bezier(.7,0,.2,1)";
+            mark.style.transform = "translate(" + dx + "px, " + dy + "px) scale(" + r.width / a.width + ")";
+        } else {
+            mark.style.transition = "transform .7s cubic-bezier(.7,0,.2,1), opacity .5s .2s";
+            mark.style.transform = "scale(.6)"; mark.style.opacity = "0";
+        }
+    }, 220);
+    setTimeout(() => { ld.classList.add("bg-out"); portfolioReveal(); }, 330);
+    setTimeout(() => {
+        document.documentElement.classList.remove("intro-on");
+        if (target) target.parentElement.classList.add("m7-landed");
+        ld.style.display = "none";
+    }, 1190);
+}
+
 document.onreadystatechange = function () {
     if (document.readyState !== "complete") {
         document.querySelector("body").style.overflow = "hidden";
         document.querySelector(".loading").style.visibility = "visible";
     } else {
-        const ld = document.querySelector(".loading"); const wait = ld.classList.contains("quick") ? 0 : Math.max(0, 3700 - (performance.now() - (window.__m7t || 0))); // let the intro finish
-        const done = () => { clearTimeout(tm); ld.onclick = null; ld.classList.add("out"); setTimeout(() => { ld.style.display = "none"; portfolioReveal(); }, 700); };
-        const tm = setTimeout(done, wait); ld.onclick = done; // a click skips the intro
+        const ld = document.querySelector(".loading");
+        const wait = ld.classList.contains("quick") ? 0 : Math.max(0, 2900 - (performance.now() - (window.__m7t || 0))); // let the intro play
+        const done = () => { clearTimeout(tm); ld.onclick = null; ld.classList.contains("quick") ? quickOut(ld) : introHandoff(ld); };
+        const tm = setTimeout(done, wait); ld.onclick = done; // a click skips ahead
         document.querySelector("body").style.overflow = "visible";
     }
 };

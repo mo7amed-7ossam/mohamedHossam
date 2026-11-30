@@ -21,7 +21,7 @@
     <!-- icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <!-- css -->
-    <link rel="stylesheet" href="css/style.css?v=20261130-intro-03">
+    <link rel="stylesheet" href="css/style.css?v=20261130-intro-04">
     <!-- page icon -->
     <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32.png?v=m7">
     <link rel="icon" type="image/png" sizes="192x192" href="imgs/favicon-192.png?v=m7">
@@ -39,8 +39,8 @@
     <img src="imgs/me-suit.jpg" alt="Mohamed Hossam" style="position: fixed;left: 200%;
     bottom: 1000%;width: 200px;">
     <div class="loading">
-        <div class="intro"><div class="loading-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="m7-a" pathLength="100" d="M14 80 V24 H34 L50 58"/><path class="m7-b" pathLength="100" d="M50 58 L66 24 H86 V80"/></svg></div><div class="intro-text" aria-hidden="true"><div class="intro-wm"><span><i>Mohamed</i></span><span><i>Hossam</i></span></div><div class="intro-tag">Frontend &middot; Oracle APEX</div></div></div>
-        <script>/* the intro plays on every load of the home page; reduced motion gets the short loader */ window.__m7t = performance.now(); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.currentScript.parentNode.classList.add("quick"); (function (ld) { const set = () => { const t = ld.querySelector(".intro-text"); if (t) ld.querySelector(".intro").style.setProperty("--shift", (t.offsetWidth + 22) / 2 + "px"); }; set(); document.fonts && document.fonts.ready.then(set); })(document.currentScript.parentNode);</script>
+        <div class="intro"><div class="loading-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="m7-ring" cx="50" cy="58" r="14"/><path class="m7-a" pathLength="100" d="M14 80 V24 H34 L50 58"/><path class="m7-b" pathLength="100" d="M50 58 L66 24 H86 V80"/></svg></div><div class="intro-text" aria-hidden="true"><div class="intro-wm"><span><i>Mohamed</i></span><span><i>Hossam</i></span></div><div class="intro-tag">Frontend &middot; Oracle APEX</div></div></div>
+        <script>/* intro: reduced motion gets the short loader; otherwise centre the mark until the name slides out */ window.__m7t = performance.now(); (function (ld) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) { ld.classList.add("quick"); return; } document.documentElement.classList.add("intro-on"); const set = () => { const t = ld.querySelector(".intro-text"); if (t) ld.querySelector(".intro").style.setProperty("--shift", (t.offsetWidth + 12) / 2 + "px"); }; set(); document.fonts && document.fonts.ready.then(set); })(document.currentScript.parentNode);</script>
     </div>
     <!-- bg video -->
     <div class="bg-video">
@@ -1292,7 +1292,7 @@
     </section>
 
     <script src="js/jquery-3.7.1.js"></script>
-    <script src="js/main.js?v=20261130-intro-03"></script>
+    <script src="js/main.js?v=20261130-intro-04"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
     </script>
     <script>

@@ -4814,26 +4814,51 @@ html.anim .rv.rv-in { opacity: 1; translate: none; scale: none }
 @keyframes m7charge { 0%, 48% { text-shadow: 0 0 0 #78cc6d00 } 60% { text-shadow: 0 0 8px #78cc6daa } 82%, 100% { text-shadow: 0 0 0 #78cc6d00 } }
 @media (prefers-reduced-motion: reduce) { .profile .photo-badge .m7-zap { display: none } .profile .photo-badge .pb-wm b { animation: none } }
 
-/* ===== Intro on the loading screen: the M draws, slides left, the name is revealed beside it =====
-   Only transform / opacity / clip-path move, with one easing, so nothing reflows while it plays. */
-.loading { transition: opacity .7s cubic-bezier(.22,1,.36,1), visibility 0s .7s }
+/* ===== Intro on the loading screen: the two 7s draw toward each other, meet with a flash, the name rises beside the M;
+   then the name lifts away and the M flies into the side nav while the page cascades in (js: introHandoff).
+   Only transform / opacity / clip-path move, with two easings, so it stays smooth. ===== */
+.loading { background-color: transparent; --ease: cubic-bezier(.22,1,.36,1) }
+.loading::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 45% at 50% 50%, #78cc6d1c, transparent 70%), #111311; transition: opacity .8s var(--ease) }
+.loading.bg-out::before { opacity: 0 }
+.loading.handoff { pointer-events: none }
+.loading { transition: opacity .6s var(--ease), visibility 0s .6s }
 .loading.out { opacity: 0; visibility: hidden }
-.loading .intro { --ease: cubic-bezier(.22,1,.36,1); --shift: 128px; display: flex; align-items: center; margin: auto; transition: transform .7s var(--ease) }
-.loading.out .intro { transform: scale(.97) }
-.loading .intro .loading-mark { margin: 0; width: 84px; height: 84px; flex: none; transform: translateX(var(--shift)) }
-.loading:not(.quick) .intro .loading-mark { animation: introSlide 1s 1.25s var(--ease) forwards }
+.loading .intro { --shift: 120px; position: relative; display: flex; align-items: center; margin: auto; transform: translateX(var(--shift)) }
+.loading .intro .loading-mark { margin: 0; width: 96px; height: 96px; flex: none; transform-origin: 50% 50% }
+.loading:not(.quick) .intro { animation: introSlide 1s 1.2s cubic-bezier(.65,0,.35,1) forwards }
 @keyframes introSlide { to { transform: none } }
-.loading:not(.quick) .loading-mark path { stroke-dasharray: 101; stroke-dashoffset: 101; animation: m7draw .9s .1s cubic-bezier(.65,0,.35,1) forwards }
-.loading:not(.quick) .loading-mark .m7-b { animation-delay: .5s }
-.loading .intro-text { margin-left: 22px; clip-path: inset(-10% 100% -10% 0); animation: introClip 1s 1.3s var(--ease) forwards }
-@keyframes introClip { to { clip-path: inset(-10% -2% -10% 0) } }
-.loading .intro-wm { font: 800 34px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap }
-.loading .intro-wm span { display: block; overflow: hidden; margin: 0; font-size: inherit; opacity: 1; text-transform: inherit }
-.loading .intro-wm i { display: block; font-style: normal; color: #f2f4f1; transform: translateY(100%); animation: introUp .9s 1.45s var(--ease) forwards }
-.loading .intro-wm span + span i { color: #78cc6d; animation-delay: 1.58s }
-@keyframes introUp { to { transform: none } }
-.loading .intro-tag { margin-top: 10px; font: 600 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #8b938d; white-space: nowrap; opacity: 0; transform: translateY(6px); animation: introTag .8s 2.05s var(--ease) forwards }
-@keyframes introTag { to { opacity: 1; transform: none } }
-.loading.quick .intro-text { display: none }
-.loading.quick .intro .loading-mark { transform: none }
-@media (max-width: 600px) { .loading .intro { --shift: 92px } .loading .intro .loading-mark { width: 60px; height: 60px } .loading .intro-wm { font-size: 24px } .loading .intro-tag { font-size: 8.5px } }
+.loading .loading-mark svg { overflow: visible }
+.loading:not(.quick) .loading-mark path { stroke-dasharray: 101; animation: m7in .95s .15s cubic-bezier(.65,0,.35,1) both }
+.loading:not(.quick) .loading-mark .m7-a { stroke-dashoffset: 101; --from: 101 }
+.loading:not(.quick) .loading-mark .m7-b { stroke-dashoffset: -101; --from: -101 }
+@keyframes m7in { from { stroke-dashoffset: var(--from) } to { stroke-dashoffset: 0 } }
+.loading:not(.quick) .loading-mark svg { animation: m7glow .9s 1s ease-out }
+@keyframes m7glow { 0% { filter: drop-shadow(0 0 0 #78cc6d00) } 25% { filter: drop-shadow(0 0 14px #78cc6dcc) } 100% { filter: drop-shadow(0 0 0 #78cc6d00) } }
+.loading .m7-ring { fill: none; stroke: #78cc6d; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center }
+.loading:not(.quick) .m7-ring { animation: m7ring .8s 1.05s cubic-bezier(.16,1,.3,1) }
+@keyframes m7ring { 0% { opacity: .9; transform: scale(.2) } 100% { opacity: 0; transform: scale(3.4) } }
+.loading .intro-text { margin-left: 12px; clip-path: inset(-20% 100% -20% 0); animation: introClip 1s 1.25s cubic-bezier(.65,0,.35,1) forwards }
+@keyframes introClip { to { clip-path: inset(-20% -4% -20% 0) } }
+.loading .intro-wm { font: 800 38px/.98 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; white-space: nowrap }
+.loading .intro-wm span { display: block; overflow: hidden; margin: 0; font-size: inherit; opacity: 1; text-transform: inherit; padding-bottom: .04em }
+.loading .intro-wm i { display: block; font-style: normal; color: #f2f4f1; letter-spacing: .07em; transform: translateY(105%); animation: introUp 1s 1.4s var(--ease) forwards }
+.loading .intro-wm span + span i { color: #78cc6d; animation-delay: 1.52s }
+@keyframes introUp { from { transform: translateY(105%); letter-spacing: .2em } to { transform: none; letter-spacing: .07em } }
+.loading .intro-tag { margin-top: 12px; font: 600 11px "Plus Jakarta Sans", sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #8b938d; white-space: nowrap; opacity: 0; animation: introTag .9s 1.95s var(--ease) forwards }
+@keyframes introTag { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+/* handoff: the name lifts out, then the M travels (js) */
+.loading.handoff .intro-wm i { animation: introOut .45s cubic-bezier(.7,0,.84,0) forwards }
+.loading.handoff .intro-wm span + span i { animation-delay: .05s }
+@keyframes introOut { from { transform: none } to { transform: translateY(-105%) } }
+.loading.handoff .intro-tag { animation: introTagOut .3s ease-in forwards }
+@keyframes introTagOut { from { opacity: 1 } to { opacity: 0 } }
+.loading.handoff .loading-mark svg { animation: none }
+/* the nav M stays hidden until the flying one lands on it, then gives a small click */
+html.intro-on .side-nav .brand-mark svg { opacity: 0 }
+.side-nav .brand-mark.m7-landed .m7-a { animation: m7tapA .5s cubic-bezier(.3,1.6,.5,1) }
+.side-nav .brand-mark.m7-landed .m7-b { animation: m7tapB .5s cubic-bezier(.3,1.6,.5,1) }
+@keyframes m7tapA { 50% { transform: translateY(-4px) } }
+@keyframes m7tapB { 50% { transform: translateY(4px) } }
+.loading.quick .intro-text, .loading.quick .m7-ring { display: none }
+.loading.quick .intro { transform: none } .loading.quick .intro .loading-mark { width: 72px; height: 72px }
+@media (max-width: 600px) { .loading .intro .loading-mark { width: 70px; height: 70px } .loading .intro-wm { font-size: 27px } .loading .intro-tag { font-size: 8.5px; letter-spacing: .26em } }
