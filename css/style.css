@@ -4806,35 +4806,34 @@ html.anim .rv.rv-in { opacity: 1; translate: none; scale: none }
 .profile .img-box:hover .photo-badge .m7-b { transform: translateY(3px) }
 @media (prefers-reduced-motion: reduce) { .profile .photo-badge path { transition: none } }
 
-/* ===== Electric current running through the M in the photo notch ===== */
-.profile .photo-badge .m7-zap path { stroke: #b6ff9c; stroke-width: 7; stroke-dasharray: 24 300; stroke-dashoffset: 24; transform: none !important }
-.profile .photo-badge .za { animation: m7zapA 2.6s linear infinite }
-.profile .photo-badge .zb { animation: m7zapB 2.6s linear infinite }
+/* ===== Electric current running through the M in the photo notch: one smooth eased pass, then a pause ===== */
+.profile .photo-badge .m7-zap path { stroke: #c4ffb0; stroke-width: 6; stroke-dasharray: 16 200; stroke-dashoffset: 16; transform: none !important; animation: m7flow 3.6s cubic-bezier(.65,0,.35,1) infinite }
 .light .profile .photo-badge .m7-zap path { stroke: #4b9943 }
-@keyframes m7zapA { 0% { stroke-dashoffset: 24 } 42% { stroke-dashoffset: -100 } 100% { stroke-dashoffset: -100 } }
-@keyframes m7zapB { 0%, 40% { stroke-dashoffset: 24 } 82% { stroke-dashoffset: -100 } 100% { stroke-dashoffset: -100 } }
-.profile .photo-badge > svg { animation: m7flick 5.2s steps(1) infinite }
-@keyframes m7flick { 0%, 86%, 100% { opacity: 1 } 87% { opacity: .45 } 88% { opacity: 1 } 89.5% { opacity: .6 } 90.5% { opacity: 1 } }
-.profile .photo-badge .pb-wm b { animation: m7charge 2.6s linear infinite }
-@keyframes m7charge { 0%, 78% { text-shadow: none } 84% { text-shadow: 0 0 6px #78cc6dcc, 0 0 14px #78cc6d88 } 100% { text-shadow: none } }
-@media (prefers-reduced-motion: reduce) { .profile .photo-badge .m7-zap { display: none } .profile .photo-badge .pb-wm b { animation: none } .profile .photo-badge > svg { animation: none } }
+@keyframes m7flow { 0% { stroke-dashoffset: 16 } 55%, 100% { stroke-dashoffset: -100 } }
+.profile .photo-badge .pb-wm b { animation: m7charge 3.6s ease-in-out infinite }
+@keyframes m7charge { 0%, 48% { text-shadow: 0 0 0 #78cc6d00 } 60% { text-shadow: 0 0 8px #78cc6daa } 82%, 100% { text-shadow: 0 0 0 #78cc6d00 } }
+@media (prefers-reduced-motion: reduce) { .profile .photo-badge .m7-zap { display: none } .profile .photo-badge .pb-wm b { animation: none } }
 
-/* ===== Intro on the loading screen: the M draws, the two 7s click, the name slides out ===== */
-.loading .intro { display: flex; align-items: center; margin: auto }
-.loading .intro .loading-mark { margin: 0; width: 84px; height: 84px; flex: none }
-.loading:not(.quick) .loading-mark path { animation: m7draw .85s .15s cubic-bezier(.65,0,.35,1) forwards }
-.loading:not(.quick) .loading-mark .m7-b { animation: m7draw .85s .65s cubic-bezier(.65,0,.35,1) forwards, m7down .45s 1.45s ease-in-out }
-.loading:not(.quick) .loading-mark .m7-a { animation: m7draw .85s .15s cubic-bezier(.65,0,.35,1) forwards, m7up .45s 1.45s ease-in-out }
-@keyframes m7up { 50% { transform: translateY(-6px) } }
-@keyframes m7down { 50% { transform: translateY(6px) } }
-.loading .intro-text { max-width: 0; overflow: hidden; margin-left: 0; animation: introOpen .8s 1.75s cubic-bezier(.16,1,.3,1) forwards }
-@keyframes introOpen { to { max-width: 420px; margin-left: 22px } }
+/* ===== Intro on the loading screen: the M draws, slides left, the name is revealed beside it =====
+   Only transform / opacity / clip-path move, with one easing, so nothing reflows while it plays. */
+.loading { transition: opacity .7s cubic-bezier(.22,1,.36,1), visibility 0s .7s }
+.loading.out { opacity: 0; visibility: hidden }
+.loading .intro { --ease: cubic-bezier(.22,1,.36,1); --shift: 128px; display: flex; align-items: center; margin: auto; transition: transform .7s var(--ease) }
+.loading.out .intro { transform: scale(.97) }
+.loading .intro .loading-mark { margin: 0; width: 84px; height: 84px; flex: none; transform: translateX(var(--shift)) }
+.loading:not(.quick) .intro .loading-mark { animation: introSlide 1s 1.25s var(--ease) forwards }
+@keyframes introSlide { to { transform: none } }
+.loading:not(.quick) .loading-mark path { stroke-dasharray: 101; stroke-dashoffset: 101; animation: m7draw .9s .1s cubic-bezier(.65,0,.35,1) forwards }
+.loading:not(.quick) .loading-mark .m7-b { animation-delay: .5s }
+.loading .intro-text { margin-left: 22px; clip-path: inset(-10% 100% -10% 0); animation: introClip 1s 1.3s var(--ease) forwards }
+@keyframes introClip { to { clip-path: inset(-10% -2% -10% 0) } }
 .loading .intro-wm { font: 800 34px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap }
 .loading .intro-wm span { display: block; overflow: hidden; margin: 0; font-size: inherit; opacity: 1; text-transform: inherit }
-.loading .intro-wm i { display: block; font-style: normal; color: #f2f4f1; transform: translateY(105%); animation: introUp .6s 1.95s cubic-bezier(.16,1,.3,1) forwards }
-.loading .intro-wm span + span i { color: #78cc6d; animation-delay: 2.1s }
+.loading .intro-wm i { display: block; font-style: normal; color: #f2f4f1; transform: translateY(100%); animation: introUp .9s 1.45s var(--ease) forwards }
+.loading .intro-wm span + span i { color: #78cc6d; animation-delay: 1.58s }
 @keyframes introUp { to { transform: none } }
-.loading .intro-tag { margin-top: 10px; font: 600 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #8b938d; white-space: nowrap; opacity: 0; animation: introFade .5s 2.5s forwards }
-@keyframes introFade { to { opacity: 1 } }
+.loading .intro-tag { margin-top: 10px; font: 600 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #8b938d; white-space: nowrap; opacity: 0; transform: translateY(6px); animation: introTag .8s 2.05s var(--ease) forwards }
+@keyframes introTag { to { opacity: 1; transform: none } }
 .loading.quick .intro-text { display: none }
-@media (max-width: 600px) { .loading .intro .loading-mark { width: 60px; height: 60px } .loading .intro-wm { font-size: 24px } .loading .intro-tag { font-size: 8.5px } }
+.loading.quick .intro .loading-mark { transform: none }
+@media (max-width: 600px) { .loading .intro { --shift: 92px } .loading .intro .loading-mark { width: 60px; height: 60px } .loading .intro-wm { font-size: 24px } .loading .intro-tag { font-size: 8.5px } }

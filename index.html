@@ -21,7 +21,7 @@
     <!-- icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <!-- css -->
-    <link rel="stylesheet" href="css/style.css?v=20261130-intro-01">
+    <link rel="stylesheet" href="css/style.css?v=20261130-intro-03">
     <!-- page icon -->
     <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="imgs/favicon-192.png">
@@ -39,8 +39,8 @@
     <img src="imgs/me-suit.jpg" alt="Mohamed Hossam" style="position: fixed;left: 200%;
     bottom: 1000%;width: 200px;">
     <div class="loading">
-        <div class="intro"><div class="loading-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="m7-a" d="M14 80 V24 H34 L50 58"/><path class="m7-b" d="M50 58 L66 24 H86 V80"/></svg></div><div class="intro-text" aria-hidden="true"><div class="intro-wm"><span><i>Mohamed</i></span><span><i>Hossam</i></span></div><div class="intro-tag">Frontend &middot; Oracle APEX</div></div></div>
-        <script>/* full intro once per visit; later pages in the same session get the short loader */ window.__m7t = performance.now(); try { if (sessionStorage.getItem("m7intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.currentScript.parentNode.classList.add("quick"); else sessionStorage.setItem("m7intro", "1"); } catch (e) { document.currentScript.parentNode.classList.add("quick"); }</script>
+        <div class="intro"><div class="loading-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="m7-a" pathLength="100" d="M14 80 V24 H34 L50 58"/><path class="m7-b" pathLength="100" d="M50 58 L66 24 H86 V80"/></svg></div><div class="intro-text" aria-hidden="true"><div class="intro-wm"><span><i>Mohamed</i></span><span><i>Hossam</i></span></div><div class="intro-tag">Frontend &middot; Oracle APEX</div></div></div>
+        <script>/* the intro plays on every load of the home page; reduced motion gets the short loader */ window.__m7t = performance.now(); if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.currentScript.parentNode.classList.add("quick"); (function (ld) { const set = () => { const t = ld.querySelector(".intro-text"); if (t) ld.querySelector(".intro").style.setProperty("--shift", (t.offsetWidth + 22) / 2 + "px"); }; set(); document.fonts && document.fonts.ready.then(set); })(document.currentScript.parentNode);</script>
     </div>
     <!-- bg video -->
     <div class="bg-video">
@@ -110,7 +110,7 @@
             <!-- profile -->
             <section class="profile">
                 <div class="img-box">
-                    <img src="imgs/me-suit.jpg" alt="Mohamed Hossam" class="active"><span class="photo-badge" aria-hidden="true"><svg viewBox="8 18 84 68" aria-hidden="true"><defs><filter id="m7zap" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="1" result="n"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur=".32s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="4" result="b1"/><feFlood flood-color="#78cc6d"/><feComposite in2="b1" operator="in" result="glow"/><feGaussianBlur in="d" stdDeviation="1.2" result="b2"/><feMerge><feMergeNode in="glow"/><feMergeNode in="glow"/><feMergeNode in="glow"/><feMergeNode in="b2"/><feMergeNode in="d"/></feMerge></filter></defs><path class="m7-a" d="M14 80 V24 H34 L50 58"/><path class="m7-b" d="M50 58 L66 24 H86 V80"/><g class="m7-zap" filter="url(#m7zap)"><path class="za" pathLength="100" d="M14 80 V24 H34 L50 58"/><path class="zb" pathLength="100" d="M50 58 L66 24 H86 V80"/></g></svg><span class="pb-wm">Mohamed<b>Hossam</b></span></span>
+                    <img src="imgs/me-suit.jpg" alt="Mohamed Hossam" class="active"><span class="photo-badge" aria-hidden="true"><svg viewBox="8 18 84 68" aria-hidden="true"><defs><filter id="m7zap" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path class="m7-a" d="M14 80 V24 H34 L50 58"/><path class="m7-b" d="M50 58 L66 24 H86 V80"/><g class="m7-zap" filter="url(#m7zap)"><path class="zc" pathLength="100" d="M14 80 V24 H34 L50 58 L66 24 H86 V80"/></g></svg><span class="pb-wm">Mohamed<b>Hossam</b></span></span>
                 </div>
                 <div class="info-box">
                     <div class="job-title">
@@ -1292,7 +1292,7 @@
     </section>
 
     <script src="js/jquery-3.7.1.js"></script>
-    <script src="js/main.js?v=20261130-intro-01"></script>
+    <script src="js/main.js?v=20261130-intro-03"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
     </script>
     <script>
