@@ -77,10 +77,16 @@ function introHandoff(ld) {
     mark.style.animation = "none"; mark.style.transform = "none"; // hold where the intro left it
     setTimeout(() => {
         if (target && target.getClientRects().length) {
-            const a = mark.getBoundingClientRect(), r = target.getBoundingClientRect();
-            const dx = r.left + r.width / 2 - (a.left + a.width / 2), dy = r.top + r.height / 2 - (a.top + a.height / 2);
-            mark.style.transition = "transform .95s cubic-bezier(.7,0,.2,1)";
-            mark.style.transform = "translate(" + dx + "px, " + dy + "px) scale(" + r.width / a.width + ")";
+            const a = mark.getBoundingClientRect(), r = target.getBoundingClientRect(), svg = mark.querySelector("svg");
+            const dx = r.left + r.width / 2 - (a.left + a.width / 2), dy = r.top + r.height / 2 - (a.top + a.height / 2), k = r.width / a.width;
+            // x and y on different easings so the M travels on a curve; a small lift first, a green trail on the way
+            mark.animate([{ transform: "none" }, { transform: "translateX(" + dx + "px)" }], { duration: 950, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+            svg.style.transformOrigin = "50% 50%";
+            svg.animate([
+                { transform: "none", filter: "drop-shadow(0 0 0 #78cc6d00)" },
+                { transform: "translateY(-12px) scale(1.05)", filter: "drop-shadow(0 0 14px #78cc6d99)", offset: .2 },
+                { transform: "translateY(" + dy + "px) scale(" + k + ")", filter: "drop-shadow(0 0 0 #78cc6d00)" }
+            ], { duration: 950, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
         } else {
             mark.style.transition = "transform .7s cubic-bezier(.7,0,.2,1), opacity .5s .2s";
             mark.style.transform = "scale(.6)"; mark.style.opacity = "0";
@@ -100,7 +106,7 @@ document.onreadystatechange = function () {
         document.querySelector(".loading").style.visibility = "visible";
     } else {
         const ld = document.querySelector(".loading");
-        const wait = ld.classList.contains("quick") ? 0 : Math.max(0, 2900 - (performance.now() - (window.__m7t || 0))); // let the intro play
+        const wait = ld.classList.contains("quick") ? 0 : Math.max(0, 3350 - (performance.now() - (window.__m7t || 0))); // let the intro play
         const done = () => { clearTimeout(tm); ld.onclick = null; ld.classList.contains("quick") ? quickOut(ld) : introHandoff(ld); };
         const tm = setTimeout(done, wait); ld.onclick = done; // a click skips ahead
         document.querySelector("body").style.overflow = "visible";
