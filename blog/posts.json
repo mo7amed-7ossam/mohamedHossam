@@ -7,7 +7,7 @@
     "summary_en": "Claude forgets everything when a conversation closes, so I built it a memory. A short video walks through the method.",
     "tags": ["AI", "Oracle APEX", "Productivity"],
     "icon": "fa-brain",
-    "impressions": "84",
+    "impressions": "91",
     "media": { "type": "video", "src": "media/claude-memory.mp4", "poster": "media/claude-memory.jpg", "alt": "Animated video: a folder on your computer that works as Claude's memory" },
     "body": "كل ما تقفل المحادثة، Claude بينسى كل حاجة… فعملتله ذاكرة.\nالطريقة كلها في الفيديو 👇\nولو إنت Oracle APEX Developer، دي أكتر حاجة فرقت في شغلي مع Claude.\n\nعايز البرومبت؟ اكتب Prompt في الكومنتس وهبعتهولك 📩\n(ولو مش Connection، ابعت Connect علشان الرسالة توصلك)",
     "body_en": "Every time you close the conversation, Claude forgets everything… so I built it a memory.\nThe whole method is in the video 👇\nAnd if you're an Oracle APEX developer, this is the thing that made the biggest difference in my work with Claude.\n\nWant the prompt? Write Prompt in the comments and I'll send it to you 📩\n(And if we're not connected, send a Connect request so the message reaches you)",
